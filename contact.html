@@ -13,7 +13,6 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 </head>
 <body>
-  <!-- ===================== HEADER ===================== -->
   <header class="header">
     <div class="container header-container">
       <div class="logo">
@@ -50,7 +49,6 @@
         <a href="contact.html" class="btn btn-primary">Request Quote</a>
       </div>
 
-      <!-- زرار الموبايل -->
       <button class="menu-toggle" aria-label="Toggle Menu">
         <span></span>
         <span></span>
@@ -91,6 +89,8 @@
         <select id="product" name="product" required disabled>
           <option value="">Select a section first</option>
         </select>
+        <label for="quantity">Quantity</label>
+        <input id="quantity" name="quantity" type="text" inputmode="numeric" placeholder="e.g. 500 pieces">
         <label for="message">Project details</label><textarea id="message" name="message" rows="5" required></textarea>
         <button type="submit" class="btn btn-primary">Send request</button>
       </form>
@@ -107,7 +107,6 @@
 
 
 
-  <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">

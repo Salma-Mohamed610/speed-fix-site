@@ -209,7 +209,10 @@ toggle.addEventListener('click', () => {
       ev.preventDefault();
       function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
       var prod = v('product');
-      var subject = 'Quote request - ' + v('section') + (prod && prod !== 'General enquiry' ? ' - ' + prod : '');
+      var qty = v('quantity');
+      var subject = 'Quote request - ' + v('section') +
+        (prod && prod !== 'General enquiry' ? ' - ' + prod : '') +
+        (qty ? ' - Qty ' + qty : '');
       var body = [
         'Name: ' + v('name'),
         'Company: ' + v('company'),
@@ -217,6 +220,7 @@ toggle.addEventListener('click', () => {
         'Email: ' + v('email'),
         'Section: ' + v('section'),
         'Product: ' + prod,
+        'Quantity: ' + qty,
         '',
         'Project details:',
         v('message')
