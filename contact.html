@@ -6,6 +6,11 @@
   <title>Contact Us | Speed-Fix</title>
   <meta name="description" content="Request a quote or send us your project details.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 </head>
 <body>
   <!-- ===================== HEADER ===================== -->
@@ -63,14 +68,29 @@
 
   <section class="section">
     <div class="container two-col top">
-      <form class="form" action="mailto:sales@speed-fix.com" method="post" enctype="text/plain">
+      <form class="form" id="quote-form" action="mailto:sales@speed-fix.com" method="post" enctype="text/plain">
         <h2 class="h2-line">Request a quote</h2>
         <label for="name">Full name</label><input id="name" name="name" type="text" required>
         <label for="company">Company</label><input id="company" name="company" type="text">
         <label for="phone">Phone</label><input id="phone" name="phone" type="tel" required>
         <label for="email">Email</label><input id="email" name="email" type="email" required>
-        <label for="interest">Product category</label>
-        <select id="interest" name="category"><option>Fire Fighting</option><option>Plumbing</option><option>HVAC</option><option>Anti Vibration / Seismic</option><option>Oil &amp; Gas</option><option>Solar</option><option>Fixation System</option><option>Accessories</option><option>Engineering Services</option></select>
+        <label for="section">Section</label>
+        <select id="section" name="section" required>
+          <option value="">Select a section</option>
+          <option>Fire Fighting</option>
+          <option>Plumbing</option>
+          <option>HVAC</option>
+          <option>Anti Vibration / Seismic</option>
+          <option>Oil & Gas</option>
+          <option>Solar</option>
+          <option>Fixation System</option>
+          <option>Accessories</option>
+          <option>Engineering Services</option>
+        </select>
+        <label for="product">Product</label>
+        <select id="product" name="product" required disabled>
+          <option value="">Select a section first</option>
+        </select>
         <label for="message">Project details</label><textarea id="message" name="message" rows="5" required></textarea>
         <button type="submit" class="btn btn-primary">Send request</button>
       </form>
