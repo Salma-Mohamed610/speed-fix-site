@@ -179,6 +179,13 @@ a.solution-card h3{color:var(--navy)}
 .form input,.form select,.form textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;border:1px solid #9aa7b6;border-radius:4px;background:#fff;color:var(--navy)}
 .form input:focus,.form select:focus,.form textarea:focus{outline:3px solid rgba(181,61,12,.35);border-color:var(--orange)}
 .form .btn{margin-top:16px;align-self:flex-start;cursor:pointer}
+.form .btn[disabled]{opacity:.65;cursor:default}
+.form-status{margin:14px 0 0;padding:12px 14px;border-radius:4px;font-weight:600;line-height:1.45}
+.form-status.is-success{background:#e8f5ec;border:1px solid #2e7d4f;color:#1e5a37}
+.form-status.is-info{background:#eef3f9;border:1px solid #4a6b90;color:#1b3550}
+.form-status.is-error{background:#fdecea;border:1px solid #b3261e;color:#8c1d18}
+.form-alt{margin:12px 0 0;font-size:13px;color:var(--text)}
+.form-alt a{color:var(--orange);font-weight:600}
 .contact-info a{color:var(--orange);font-weight:600}
 .map{width:100%;height:300px;border:0;border-radius:6px;margin-top:8px}
 @media (max-width:1150px){.cards-4{grid-template-columns:repeat(2,1fr)}}

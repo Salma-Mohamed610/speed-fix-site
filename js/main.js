@@ -1,3 +1,9 @@
+/* ---- Quote form destination: change the two values below and nothing else ---- */
+var QUOTE_FORM = {
+  endpoint: 'https://formspree.io/f/mkjbgayo',   // form-submission service endpoint
+  fallbackEmail: 'sales@speed-fix.com'                   // mailto fallback link if a send fails
+};
+
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
@@ -204,29 +210,105 @@ toggle.addEventListener('click', () => {
     });
   }
   var f = document.getElementById('quote-form');
-  if (f) {
-    f.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
-      var prod = v('product');
-      var qty = v('quantity');
-      var subject = 'Quote request - ' + v('section') +
-        (prod && prod !== 'General enquiry' ? ' - ' + prod : '') +
-        (qty ? ' - Qty ' + qty : '');
-      var body = [
-        'Name: ' + v('name'),
-        'Company: ' + v('company'),
-        'Phone: ' + v('phone'),
-        'Email: ' + v('email'),
-        'Section: ' + v('section'),
-        'Product: ' + prod,
-        'Quantity: ' + qty,
-        '',
-        'Project details:',
-        v('message')
-      ].join('\n');
-      window.location.href = 'mailto:sales@speed-fix.com?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
+  if (!f) return;
+
+  var statusEl = document.getElementById('quote-status');
+  var btn = document.getElementById('quote-submit');
+  var fallback = document.getElementById('quote-fallback');
+
+  function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+  function resetProduct(){
+    if (!p) return;
+    p.innerHTML = '<option value="">Select a section first</option>';
+    p.disabled = true;
   }
+
+  function show(kind, html){
+    if (!statusEl) return;
+    statusEl.className = 'form-status is-' + kind;
+    statusEl.innerHTML = html;
+    statusEl.hidden = false;
+  }
+
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+
+    var prod = v('product');
+    var qty = v('quantity');
+    var subject = 'Quote request - ' + v('section') +
+      (prod && prod !== 'General enquiry' ? ' - ' + prod : '') +
+      (qty ? ' - Qty ' + qty : '');
+
+    var body = [
+      'Name: ' + v('name'),
+      'Company: ' + v('company'),
+      'Phone: ' + v('phone'),
+      'Email: ' + v('email'),
+      'Section: ' + v('section'),
+      'Product: ' + prod,
+      'Quantity: ' + qty,
+      '',
+      'Project details:',
+      v('message')
+    ].join('\n');
+
+    var mailto = 'mailto:' + QUOTE_FORM.fallbackEmail +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+    if (fallback) fallback.href = mailto;
+
+    var data = new FormData();
+    data.append('name', v('name'));
+    data.append('company', v('company'));
+    data.append('phone', v('phone'));
+    data.append('email', v('email'));
+    data.append('section', v('section'));
+    data.append('product', prod);
+    data.append('quantity', qty);
+    data.append('message', v('message'));
+    data.append('subject', subject);
+    data.append('_subject', subject);
+
+    var firstName = v('name').split(' ')[0];
+
+    if (!QUOTE_FORM.endpoint) {
+      window.location.href = mailto;
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    show('info', 'Sending your request...');
+
+    fetch(QUOTE_FORM.endpoint, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(json){
+          return { ok: res.ok, json: json };
+        });
+      })
+      .then(function(out){
+        if (!out.ok) {
+          var msg = out.json && out.json.errors && out.json.errors[0] && out.json.errors[0].message;
+          throw new Error(msg || 'Submission failed');
+        }
+        f.reset();
+        resetProduct();
+        show('success', 'Thanks, ' + firstName + '! Your quote request has been sent. ' +
+          'We will get back to you within one business day.');
+        statusEl.scrollIntoView({ block: 'nearest' });
+      })
+      .catch(function(){
+        show('error', 'Sorry, your request could not be sent just now. Please try again in a moment, ' +
+          'or email us directly at <a href="' + mailto + '">' + QUOTE_FORM.fallbackEmail + '</a>.');
+      })
+      .then(function(){
+        btn.disabled = false;
+        btn.textContent = 'Send request';
+      });
+  });
 })();
