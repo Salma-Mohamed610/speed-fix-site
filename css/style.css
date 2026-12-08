@@ -242,3 +242,6 @@ a.solution-card h3{color:var(--navy)}
   .about-slide{animation:none}
   .about-slide:nth-child(1){opacity:1}
 }
+
+.cert-shot .cert-sub{display:block;margin-top:4px;font-size:12px;font-weight:400;font-style:normal;color:#5b6675}
+.cert-gallery{align-items:start}
