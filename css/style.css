@@ -290,3 +290,6 @@ a.solution-card p,.solution-body p{color:#dbe2e9}
 .lang-switch:hover{background:#fff;color:#0f1f33;border-color:#fff}
 @media (max-width:860px){.lang-switch{margin-inline-start:0;order:-1}}
 @media print{.lang-switch{display:none}}
+/* Products nav item: no caret, no dropdown list */
+.nav-dropdown-removed > a::after,.nav-list > li.dropdown > a .caret{display:none !important}
+.nav-dropdown-removed .dropdown-menu{display:none !important}
