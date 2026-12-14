@@ -363,30 +363,54 @@ toggle.addEventListener('click', () => {
     link.setAttribute('aria-haspopup', 'true');
     link.setAttribute('aria-expanded', 'false');
     link.setAttribute('aria-controls', 'products-panel');
+    link.classList.add('pp-link');
 
+    var isAR = document.documentElement.lang === 'ar';
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'pp-toggle';
+    toggle.setAttribute('aria-controls', 'products-panel');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', isAR ? 'فتح قائمة المنتجات وتثبيتها' : 'Open the products menu and keep it open');
+    toggle.setAttribute('title', isAR ? 'فتح القائمة وتثبيتها' : 'Open menu and pin it');
+    toggle.innerHTML = '<span class="pp-chevron" aria-hidden="true"></span>';
+    link.parentNode.insertBefore(toggle, link.nextSibling);
+
+    var pinned = false;
     function place() {
       var h = header ? header.getBoundingClientRect().height : 72;
       panel.style.top = Math.round(h) + 'px';
     }
-    function open() { place(); panel.classList.add('is-open'); link.setAttribute('aria-expanded', 'true'); }
-    function close() { panel.classList.remove('is-open'); link.setAttribute('aria-expanded', 'false'); }
+    function setState(on) {
+      panel.classList.toggle('is-open', on);
+      link.setAttribute('aria-expanded', on ? 'true' : 'false');
+      toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    function open() { place(); setState(true); }
+    function close() { pinned = false; setState(false); }
     function isOpen() { return panel.classList.contains('is-open'); }
 
-    li.addEventListener('mouseenter', open);
+    li.addEventListener('mouseenter', function () { if (!pinned) open(); });
     li.addEventListener('mouseleave', function () {
-      setTimeout(function () { if (!panel.matches(':hover') && !li.matches(':hover')) close(); }, 120);
+      setTimeout(function () {
+        if (!pinned && !panel.matches(':hover') && !li.matches(':hover')) setState(false);
+      }, 140);
     });
-    panel.addEventListener('mouseleave', function () { setTimeout(function () { if (!li.matches(':hover')) close(); }, 120); });
-    link.addEventListener('click', function (e) {
-      if (window.matchMedia('(hover: none)').matches || e.metaKey || e.ctrlKey) return;
-      e.preventDefault(); isOpen() ? close() : open();
+    panel.addEventListener('mouseleave', function () {
+      setTimeout(function () { if (!pinned && !li.matches(':hover')) setState(false); }, 140);
     });
-    link.addEventListener('focus', open);
+
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      pinned = !pinned;
+      if (pinned) { open(); } else { setState(false); }
+    });
+    link.addEventListener('focus', function () { if (!pinned) open(); });
     li.addEventListener('focusout', function (e) {
-      if (!li.contains(e.relatedTarget) && !panel.contains(e.relatedTarget)) close();
+      if (!pinned && !li.contains(e.relatedTarget) && !panel.contains(e.relatedTarget)) setState(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && isOpen()) { close(); link.focus(); }
+      if (e.key === 'Escape' && isOpen()) { close(); toggle.focus(); }
     });
     document.addEventListener('click', function (e) {
       if (isOpen() && !li.contains(e.target) && !panel.contains(e.target)) close();
