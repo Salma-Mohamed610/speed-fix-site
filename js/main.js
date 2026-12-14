@@ -439,7 +439,8 @@ toggle.addEventListener('click', () => {
         '.pp-toggle{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;margin-inline-start:4px;background:transparent;border:0;border-radius:4px;color:#fff;cursor:pointer;flex:none}' +
         '.pp-toggle:hover,.pp-toggle:focus-visible{background:rgba(255,255,255,.18);outline:none}' +
         '.pp-chevron{display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s ease}' +
-        '.pp-toggle[aria-expanded="true"] .pp-chevron{transform:rotate(-135deg) translate(-1px,-1px)}';
+        '.pp-toggle[aria-expanded="true"] .pp-chevron{transform:rotate(-135deg) translate(-1px,-1px)}' +
+        '.products-panel{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 80px)}';
       document.head.appendChild(st);
     }
     var isAR = document.documentElement.lang === 'ar';
@@ -457,6 +458,8 @@ toggle.addEventListener('click', () => {
     function place() {
       var h = header ? header.getBoundingClientRect().height : 72;
       panel.style.top = Math.round(h) + 'px';
+      var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (vh) panel.style.maxHeight = Math.max(160, Math.round(vh - h - 1)) + 'px';
     }
     function setState(on) {
       panel.classList.toggle('is-open', on);
