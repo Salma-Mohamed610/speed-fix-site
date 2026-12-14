@@ -7,7 +7,7 @@ var QUOTE_FORM = {
 /* ===== Entry splash: logo, the wordmark assembling, a light sweep, then the page =====
    TOTAL is the whole sequence in seconds. Change this one number to retime every stage. */
 (function () {
-  var TOTAL = 5;
+  var TOTAL = 4;
   var KEY = 'sfSplashSeen';
   try {
     if (sessionStorage.getItem(KEY)) return;
