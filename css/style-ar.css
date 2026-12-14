@@ -1,0 +1,28 @@
+/* ===== Arabic (RTL) layer: loaded after style.css on *-ar.html pages ===== */
+html[dir="rtl"] body{
+  font-family:"Segoe UI","Noto Naskh Arabic","Dubai",Tahoma,Arial,sans-serif;
+  letter-spacing:0;
+}
+html[dir="rtl"] .hero-overlay{background:linear-gradient(-90deg,rgba(15,31,51,.95),rgba(15,31,51,.65))}
+html[dir="rtl"] .hero h1,html[dir="rtl"] .hero-subtitle,html[dir="rtl"] .hero-description{text-align:right}
+html[dir="rtl"] .hero-buttons{justify-content:flex-start}
+html[dir="rtl"] .nav-list{gap:26px}
+html[dir="rtl"] .dropdown-menu{left:auto;right:0;text-align:right}
+html[dir="rtl"] .learn-more,html[dir="rtl"] .solution-card .learn-more{display:inline-block}
+html[dir="rtl"] .footer-grid,html[dir="rtl"] .trust-grid,html[dir="rtl"] .solutions-grid,html[dir="rtl"] .product-grid{direction:rtl}
+html[dir="rtl"] .product-card,html[dir="rtl"] .solution-card{text-align:right}
+html[dir="rtl"] .product-specs dl,html[dir="rtl"] .product-specs dd{text-align:right}
+html[dir="rtl"] .page-hero h1,html[dir="rtl"] .page-hero p{text-align:right}
+html[dir="rtl"] .form input,html[dir="rtl"] .form select,html[dir="rtl"] .form textarea{text-align:right;direction:rtl}
+html[dir="rtl"] .form input[type="email"],html[dir="rtl"] .form input[type="tel"]{direction:ltr;text-align:right}
+.lang-switch{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:38px;height:32px;padding:0 10px;margin-inline-start:14px;
+  border:1px solid rgba(255,255,255,.45);border-radius:4px;
+  color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;
+}
+.lang-switch:hover{background:#fff;color:#0f1f33;border-color:#fff}
+@media (max-width:860px){
+  .lang-switch{margin-inline-start:0;order:-1}
+}
+@media print{.lang-switch{display:none}}
