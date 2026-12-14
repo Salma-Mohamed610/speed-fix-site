@@ -92,11 +92,11 @@ ul{list-style:none}
 .cta p{color:var(--text);max-width:600px;margin:0 auto 28px}
 
 /* Footer */
-.footer{background:#0a1626;color:#c9d3e0;padding-top:60px;font-size:15px}
+.footer{background:#0a1626;color:#fff;padding-top:60px;font-size:15px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr;gap:32px;padding-bottom:40px}
 .footer h4{color:#fff;margin-bottom:14px;font-size:17px}
 .footer li,.footer-contact p{margin-bottom:8px;overflow-wrap:anywhere}
-.footer a:hover{color:#c9d1db}
+.footer a{color:#fff;transition:color .2s}.footer a:hover{color:#c9d1db}
 .footer-logo{max-height:60px;width:auto;margin-bottom:16px}
 .social-icons{display:flex;flex-direction:column;gap:8px}
 .footer-bottom{border-top:1px solid #24344a;padding:20px 0;text-align:center}
