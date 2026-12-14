@@ -393,3 +393,22 @@ toggle.addEventListener('click', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
 })();
+
+/* ===== Arabic switch on the English pages ===== */
+(function () {
+  if (document.documentElement.lang === 'ar') return;
+  var header = document.querySelector('.header .header-container') || document.querySelector('.header');
+  if (!header || document.querySelector('.lang-switch')) return;
+  var file = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
+  if (/-ar$/.test(file)) return;
+  var a = document.createElement('a');
+  a.className = 'lang-switch';
+  a.href = file + '-ar.html';
+  a.setAttribute('hreflang', 'ar');
+  a.setAttribute('lang', 'ar');
+  a.setAttribute('aria-label', 'النسخة العربية');
+  a.textContent = 'AR';
+  var menu = header.querySelector('.menu-toggle');
+  if (menu && menu.parentNode) menu.parentNode.insertBefore(a, menu);
+  else header.appendChild(a);
+})();
