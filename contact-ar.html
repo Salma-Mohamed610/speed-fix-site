@@ -28,16 +28,6 @@
           <li><a href="about-ar.html">من نحن</a></li>
           <li class="dropdown">
             <a href="products-ar.html">المنتجات</a>
-            <ul class="dropdown-menu">
-              <li><a href="fire-fighting-ar.html">حلول مكافحة الحريق</a></li>
-              <li><a href="plumbing-ar.html">حلول السباكة</a></li>
-              <li><a href="hvac-ar.html">حلول التكييف والتهوية</a></li>
-              <li><a href="anti-vibration-ar.html">حلول مقاومة الاهتزاز</a></li>
-              <li><a href="oil-gas-ar.html">حلول النفط والغاز</a></li>
-              <li><a href="solar-ar.html">حلول الطاقة الشمسية</a></li>
-              <li><a href="fixation-ar.html">أنظمة التثبيت</a></li>
-              <li><a href="accessories-ar.html">ملحقات</a></li>
-            </ul>
           </li>
           <li><a href="projects-ar.html">المشاريع</a></li>
           <li><a href="contact-ar.html" class="active">اتصل بنا</a></li>
@@ -48,7 +38,7 @@
         <a href="contact-ar.html" class="btn btn-primary">اطلب عرض سعر</a>
       </div>
 
-      <a class="lang-switch" href="contact-ar.html" hreflang="en">EN</a>
+      <a class="lang-switch" href="contact.html" hreflang="en">EN</a>
       <button class="menu-toggle" aria-label="Toggle Menu">
         <span></span>
         <span></span>
@@ -67,38 +57,38 @@
   <section class="section">
     <div class="container two-col top">
       <form class="form" id="quote-form" method="post">
-        <h2 class="h2-line">Request a quote</h2>
+        <h2 class="h2-line">اطلب عرض سعر</h2>
         <label for="name">الاسم بالكامل</label><input id="name" name="name" type="text" required>
         <label for="company">الشركة</label><input id="company" name="company" type="text">
-        <label for="phone">Phone</label><input id="phone" name="phone" type="tel" required>
+        <label for="phone">رقم الهاتف</label><input id="phone" name="phone" type="tel" required>
         <label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" required>
-        <label for="section">Section</label>
+        <label for="section">القسم</label>
         <select id="section" name="section" required>
-          <option value="">Select a section</option>
-          <option>Fire Fighting</option>
-          <option>Plumbing</option>
-          <option>HVAC</option>
-          <option>Anti Vibration / Seismic</option>
-          <option>Oil & Gas</option>
-          <option>Solar</option>
-          <option>أنظمة التثبيت</option>
-          <option>ملحقات</option>
+          <option value="">اختر القسم</option>
+          <option value="Fire Fighting">حلول مكافحة الحريق</option>
+          <option value="Plumbing">حلول السباكة</option>
+          <option value="HVAC">حلول التكييف والتهوية</option>
+          <option value="Anti Vibration / Seismic">حلول مقاومة الاهتزاز والزلازل</option>
+          <option value="Oil & Gas">حلول النفط والغاز</option>
+          <option value="Solar">حلول الطاقة الشمسية</option>
+          <option value="Fixation System">أنظمة التثبيت</option>
+          <option value="Accessories">ملحقات</option>
         </select>
-        <label for="product">Product</label>
+        <label for="product">المنتج</label>
         <select id="product" name="product" required disabled>
-          <option value="">Select a section first</option>
+          <option value="">اختر القسم أولاً</option>
         </select>
-        <label for="quantity">Quantity</label>
-        <input id="quantity" name="quantity" type="text" inputmode="numeric" placeholder="e.g. 500 pieces">
-        <label for="message">Project details</label><textarea id="message" name="message" rows="5" required></textarea>
-        <button type="submit" class="btn btn-primary" id="quote-submit">Send request</button>
+        <label for="quantity">الكمية</label>
+        <input id="quantity" name="quantity" type="text" inputmode="numeric" placeholder="مثال: 500 قطعة">
+        <label for="message">تفاصيل المشروع</label><textarea id="message" name="message" rows="5" required></textarea>
+        <button type="submit" class="btn btn-primary" id="quote-submit">إرسال الطلب</button>
         <p class="form-status" id="quote-status" role="status" aria-live="polite" hidden></p>
-        <p class="form-alt">Trouble sending? Email us at <a id="quote-fallback" href="mailto:sales@speed-fix.com">sales@speed-fix.com</a>.</p>
+        <p class="form-alt">لو واجهتك مشكلة في الإرسال، راسلنا على<a id="quote-fallback" href="mailto:sales@speed-fix.com">sales@speed-fix.com</a>.</p>
       </form>
       <div class="contact-info">
         <h2 class="h2-line">تواصل معنا</h2>
         <p><strong>العنوان</strong><br>٦ شارع أبو المعاطي، العجوزة، الجيزة، مصر</p>
-        <p><strong>Phone</strong><br><a href="tel:<bdi dir="ltr">+201027280001</bdi>"><bdi dir="ltr">+20 102 728 0001</bdi></a></p>
+        <p><strong>الهاتف</strong><br><a href="tel:+201027280001"><bdi dir="ltr">+20 102 728 0001</bdi></a></p>
         <p><strong>WhatsApp</strong><br><a href="https://wa.me/201027280001">تواصل على واتساب</a></p>
         <p><strong>البريد الإلكتروني</strong><br><a href="mailto:sales@speed-fix.com">sales@speed-fix.com</a></p>
         <iframe title="Speed-Fix location" class="map" loading="lazy" src="https://maps.google.com/maps?q=6%20Abou%20Al%20Maati,%20Al%20Huwaiteyah,%20Agouza&amp;z=14&amp;output=embed"></iframe>
@@ -130,8 +120,8 @@
         <div class="footer-contact">
           <h4>تواصل معنا</h4>
           <p>٦ شارع أبو المعاطي، العجوزة، الجيزة، مصر</p>
-          <p><a href="tel:<bdi dir="ltr">+201027280001</bdi>"><bdi dir="ltr">+20 102 728 0001</bdi></a></p>
-          <p><a href="tel:<bdi dir="ltr">+201000011022</bdi>"><bdi dir="ltr">+20 100 001 1022</bdi> </a></p>
+          <p><a href="tel:+201027280001"><bdi dir="ltr">+20 102 728 0001</bdi></a></p>
+          <p><a href="tel:+201000011022"><bdi dir="ltr">+20 100 001 1022</bdi> </a></p>
           <p><a href="mailto:sales@speed-fix.com">sales@speed-fix.com</a></p>
         </div>
 
@@ -147,7 +137,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Speed-Fix Company. All rights reserved.</p>
+        <p>&copy; 2026 شركة سبيد فيكس. جميع الحقوق محفوظة.</p>
       </div>
     </div>
   </footer>
