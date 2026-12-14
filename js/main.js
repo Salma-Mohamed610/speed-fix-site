@@ -4,6 +4,36 @@ var QUOTE_FORM = {
   fallbackEmail: 'sales@speed-fix.com'                   // mailto fallback link if a send fails
 };
 
+/* ===== Entry splash: brand field with the SF logo, once per session, never blocking ===== */
+(function () {
+  var KEY = 'sfSplashSeen';
+  try {
+    if (sessionStorage.getItem(KEY)) return;
+    sessionStorage.setItem(KEY, '1');
+  } catch (e) { return; }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function paint() {
+    if (!document.body || document.getElementById('sf-splash')) return;
+    var st = document.createElement('style');
+    st.id = 'sf-splash-styles';
+    st.textContent =
+      '#sf-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;' +
+      'background:#0f1f33;pointer-events:none;opacity:1;transition:opacity .45s ease}' +
+      '#sf-splash img{display:block;width:104px;height:auto}' +
+      '@media (max-width:520px){#sf-splash img{width:84px}}' +
+      '#sf-splash.is-out{opacity:0}';
+    document.head.appendChild(st);
+    var el = document.createElement('div');
+    el.id = 'sf-splash';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<img src="images/logo.png" alt="">';
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add('is-out'); }, 850);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1420);
+  }
+  if (document.body) paint(); else document.addEventListener('DOMContentLoaded', paint);
+})();
+
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
