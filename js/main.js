@@ -15,6 +15,8 @@ toggle.addEventListener('click', () => {
 
 /* Contact form: section -> product cascade, both included in the email */
 (function(){
+  var AR = document.documentElement.lang === 'ar';
+  function t(en, ar){ return AR ? ar : en; }
   var CATS = {
   "Fire Fighting": [
     "Clevis Hanger UL Listed",
@@ -158,19 +160,16 @@ toggle.addEventListener('click', () => {
   "Fixation System": [
     "Shield Anchor",
     "Drop In Anchor",
-    "Wedge Anchor"
-  ],
-  "Accessories": [
-    "Shield Anchor",
-    "Drop In Anchor",
     "Wedge Anchor",
     "Hex Bolt DIN-933",
-    "Cable Tray Bolt DIN-603",
-    "Coupling Nut",
     "Hex Nut DIN-934",
     "Washer DIN-125",
     "Washer DIN-9021",
-    "Threaded Rod",
+    "Coupling Nut",
+    "Threaded Rod"
+  ],
+  "Accessories": [
+    "Cable Tray Bolt DIN-603",
     "Cable Trunk",
     "Standard Cable Tray",
     "Horizontal X Connection",
@@ -189,17 +188,17 @@ toggle.addEventListener('click', () => {
       p.innerHTML = '';
       if (!s.value) {
         p.disabled = true;
-        p.innerHTML = '<option value="">Select a section first</option>';
+        p.innerHTML = '<option value="">' + t('Select a section first','اختر القسم أولاً') + '</option>';
         return;
       }
       p.disabled = false;
       if (!list.length) {
-        p.innerHTML = '<option>General enquiry</option>';
+        p.innerHTML = '<option value="General enquiry">' + t('General enquiry','استفسار عام') + '</option>';
         return;
       }
       var first = document.createElement('option');
       first.value = '';
-      first.textContent = 'Select a product';
+      first.textContent = t('Select a product','اختر المنتج');
       p.appendChild(first);
       list.forEach(function(n){
         var o = document.createElement('option');
@@ -278,8 +277,8 @@ toggle.addEventListener('click', () => {
     }
 
     btn.disabled = true;
-    btn.textContent = 'Sending...';
-    show('info', 'Sending your request...');
+    btn.textContent = t('Sending...','جارٍ الإرسال...');
+    show('info', t('Sending your request...','جارٍ إرسال طلبك...'));
 
     fetch(QUOTE_FORM.endpoint, {
       method: 'POST',
@@ -298,17 +297,21 @@ toggle.addEventListener('click', () => {
         }
         f.reset();
         resetProduct();
-        show('success', 'Thanks, ' + firstName + '! Your quote request has been sent. ' +
-          'We will get back to you within one business day.');
+        show('success', AR
+          ? 'شكراً لك يا ' + firstName + '، تم إرسال طلب عرض السعر. سنعاود التواصل معك خلال يوم عمل واحد.'
+          : 'Thanks, ' + firstName + '! Your quote request has been sent. ' +
+            'We will get back to you within one business day.');
         statusEl.scrollIntoView({ block: 'nearest' });
       })
       .catch(function(){
-        show('error', 'Sorry, your request could not be sent just now. Please try again in a moment, ' +
-          'or email us directly at <a href="' + mailto + '">' + QUOTE_FORM.fallbackEmail + '</a>.');
+        show('error', (AR
+          ? 'تعذّر إرسال طلبك الآن. برجاء المحاولة بعد قليل، أو مراسلتنا مباشرة على '
+          : 'Sorry, your request could not be sent just now. Please try again in a moment, ' +
+            'or email us directly at ') + '<a href="' + mailto + '">' + QUOTE_FORM.fallbackEmail + '</a>.');
       })
       .then(function(){
         btn.disabled = false;
-        btn.textContent = 'Send request';
+        btn.textContent = t('Send request','إرسال الطلب');
       });
   });
 })();
