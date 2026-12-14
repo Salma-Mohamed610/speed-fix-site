@@ -67,6 +67,95 @@ var QUOTE_FORM = {
   if (document.body) paint(); else document.addEventListener('DOMContentLoaded', paint);
 })();
 
+
+/* ===== Product card motion: pointer tilt with a travelling sheen, gentle float on touch ===== */
+(function () {
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq && mq.matches) return;
+  if (!document.querySelector('.product-card')) return;
+
+  function ensureCss() {
+    if (document.getElementById('sf-card-motion-css')) return;
+    var st = document.createElement('style');
+    st.id = 'sf-card-motion-css';
+    st.textContent =
+      '.product-card .product-image{position:relative;overflow:hidden;perspective:700px}' +
+      '.product-card .product-image img{transform:translateZ(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));' +
+      'transition:transform .4s cubic-bezier(.22,.61,.36,1);backface-visibility:hidden}' +
+      '.product-card.is-tilting .product-image img{transition:transform .1s linear}' +
+      '.product-card .product-image::after{content:"";position:absolute;inset:-25%;pointer-events:none;opacity:0;' +
+      'background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.62) 50%,rgba(255,255,255,0) 62%);' +
+      'transform:translateX(var(--sx,-70%));transition:opacity .35s ease,transform .6s ease}' +
+      '.product-card.is-tilting .product-image::after{opacity:1}' +
+      '@media (hover:none){' +
+      '.product-card.is-live .product-image img{animation:sfFloat 6.5s ease-in-out infinite}' +
+      '.product-card.is-live .product-image::after{animation:sfSheen 7.5s ease-in-out infinite}}' +
+      '@keyframes sfFloat{0%,100%{transform:translateY(0) rotateX(0deg) rotateY(0deg) scale(1)}' +
+      '50%{transform:translateY(-5px) rotateX(2deg) rotateY(-2deg) scale(1.02)}}' +
+      '@keyframes sfSheen{0%,52%{opacity:0;transform:translateX(-70%)}64%{opacity:.85}' +
+      '80%,100%{opacity:0;transform:translateX(70%)}}';
+    document.head.appendChild(st);
+  }
+  ensureCss();
+
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) {
+    var rects = new WeakMap();
+    var card = null, frame = 0, px = 0, py = 0;
+    function setCard(c) {
+      if (card === c) return;
+      if (card) { card.classList.remove('is-tilting'); card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); card.style.setProperty('--sc', '1'); }
+      card = c;
+      if (card) {
+        card.classList.add('is-tilting');
+        if (!rects.has(card)) rects.set(card, card.getBoundingClientRect());
+      }
+    }
+    function apply() {
+      frame = 0;
+      if (!card) return;
+      var r = rects.get(card);
+      if (!r || !r.width) return;
+      var cx = (px - r.left) / r.width - 0.5;
+      var cy = (py - r.top) / r.height - 0.5;
+      var ry = Math.max(-1, Math.min(1, cx)) * 7;
+      var rx = -Math.max(-1, Math.min(1, cy)) * 6;
+      card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      card.style.setProperty('--sc', '1.04');
+      card.style.setProperty('--sx', (cx * 120).toFixed(0) + '%');
+    }
+    document.addEventListener('pointerover', function (e) {
+      var c = e.target.closest ? e.target.closest('.product-card') : null;
+      if (c) { rects.delete(c); setCard(c); }
+    }, { passive: true });
+    document.addEventListener('pointermove', function (e) {
+      if (!card) return;
+      px = e.clientX; py = e.clientY;
+      if (!frame) frame = requestAnimationFrame(apply);
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) {
+      var c = e.target.closest ? e.target.closest('.product-card') : null;
+      if (c && c === card) setCard(null);
+    }, { passive: true });
+    window.addEventListener('scroll', function () { if (card) rects.delete(card); }, { passive: true });
+  } else if (window.IntersectionObserver) {
+    var live = 0, MAX = 6;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var c = en.target;
+        if (en.isIntersecting && live < MAX && !c.classList.contains('is-live')) {
+          c.classList.add('is-live'); live++;
+        } else if (!en.isIntersecting && c.classList.contains('is-live')) {
+          c.classList.remove('is-live'); live--;
+        }
+      });
+    }, { threshold: 0.6 });
+    var cards = document.querySelectorAll('.product-card');
+    for (var i = 0; i < cards.length; i++) io.observe(cards[i]);
+  }
+})();
+
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
