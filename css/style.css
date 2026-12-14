@@ -40,7 +40,7 @@ ul{list-style:none}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,31,51,.95),rgba(15,31,51,.65))}
 .hero-content{position:relative}
 .hero h1{max-width:780px;font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:800;margin-bottom:20px}
-.hero-subtitle{color:#ffb08a;font-weight:600;font-size:18px;margin-bottom:14px}
+.hero-subtitle{color:#c9d1db;font-weight:600;font-size:18px;margin-bottom:14px}
 .hero-description{max-width:640px;font-size:17px;margin-bottom:32px}
 .hero-buttons{display:flex;flex-wrap:wrap;gap:14px}
 .hero .btn-secondary:hover{background:#fff;border-color:#fff;color:var(--navy)}
