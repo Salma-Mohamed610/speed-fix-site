@@ -328,14 +328,14 @@ toggle.addEventListener('click', () => {
 /* ===== Products panel: category photo tiles under the Products nav item ===== */
 (function () {
   var CATS = [
-    ['Fire Fighting Solution', 'fire-fighting.html', 'images/products/fire-fighting/clevis-hanger-ul-listed.jpg'],
-    ['Plumbing Solution', 'plumbing.html', 'images/products/plumbing/pipe-clamp-with-epdm-lining.jpg'],
-    ['HVAC Solution', 'hvac.html', 'images/products/hvac/standard-base.svg'],
-    ['Anti Vibration / Seismic', 'anti-vibration.html', 'images/products/anti-vibration/closed-spring-mount.jpg'],
-    ['Oil & Gas Solution', 'oil-gas.html', 'images/products/oil-gas/beam-clamp.jpg'],
-    ['Solar Solution', 'solar.html', 'images/products/solar/offset-clamp.jpg'],
-    ['Fixation System', 'fixation.html', 'images/products/fixation/shield-anchor.png'],
-    ['Accessories', 'accessories.html', 'images/products/accessories/coupling-nut.jpg']
+    ['Fire Fighting Solution', 'fire-fighting.html', 'images/products/fire-fighting/clevis-hanger-ul-listed.jpg', 'حلول مكافحة الحريق'],
+    ['Plumbing Solution', 'plumbing.html', 'images/products/plumbing/pipe-clamp-with-epdm-lining.jpg', 'حلول السباكة'],
+    ['HVAC Solution', 'hvac.html', 'images/products/hvac/standard-base.svg', 'حلول التكييف والتهوية'],
+    ['Anti Vibration / Seismic', 'anti-vibration.html', 'images/products/anti-vibration/closed-spring-mount.jpg', 'حلول مقاومة الاهتزاز والزلازل'],
+    ['Oil & Gas Solution', 'oil-gas.html', 'images/products/oil-gas/beam-clamp.jpg', 'حلول النفط والغاز'],
+    ['Solar Solution', 'solar.html', 'images/products/solar/offset-clamp.jpg', 'حلول الطاقة الشمسية'],
+    ['Fixation System', 'fixation.html', 'images/products/fixation/shield-anchor.png', 'أنظمة التثبيت'],
+    ['Accessories', 'accessories.html', 'images/products/accessories/coupling-nut.jpg', 'ملحقات']
   ];
   function build() {
     var dropdowns = document.querySelectorAll('.nav-list > li.dropdown');
@@ -351,12 +351,15 @@ toggle.addEventListener('click', () => {
     panel.id = 'products-panel';
     panel.setAttribute('role', 'menu');
     panel.setAttribute('aria-label', 'Product categories');
+    var panelAR = document.documentElement.lang === 'ar';
     var tiles = CATS.map(function (c) {
-      return '<a class="pp-tile" role="menuitem" href="' + c[1] + '">' +
+      var label = (panelAR && c[3]) ? c[3] : c[0];
+      var href = panelAR ? c[1].replace('.html', '-ar.html') : c[1];
+      return '<a class="pp-tile" role="menuitem" href="' + href + '">' +
         '<span class="pp-photo" style="background-image:url(\'' + c[2] + '\')"></span>' +
-        '<span class="pp-label"><span>' + c[0] + '</span><i>&#8592;</i></span></a>';
+        '<span class="pp-label"><span>' + label + '</span><i>&#8592;</i></span></a>';
     }).join('');
-    panel.innerHTML = '<div class="pp-inner"><p class="pp-kicker">Browse by category</p><div class="pp-grid">' + tiles + '</div></div>';
+    panel.innerHTML = '<div class="pp-inner"><p class="pp-kicker">' + (panelAR ? 'تصفّح حسب القسم' : 'Browse by category') + '</p><div class="pp-grid">' + tiles + '</div></div>';
     document.body.appendChild(panel);
 
     var link = li.querySelector('a');
