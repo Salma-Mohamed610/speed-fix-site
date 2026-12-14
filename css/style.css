@@ -128,7 +128,7 @@ ul{list-style:none}
 /* ===== Inner pages ===== */
 .page-hero{background:var(--navy);color:#fff;padding:64px 0;border-bottom:4px solid var(--orange)}
 .page-hero h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;line-height:1.15}
-.page-hero p{color:#c9d1db;margin-top:8px}
+.page-hero p{color:#c9d1db;margin-top:8px;max-width:760px}
 .section{padding:72px 0}
 .section.alt{background:var(--bg)}
 .section p{color:var(--text);margin-bottom:14px}
