@@ -365,6 +365,16 @@ toggle.addEventListener('click', () => {
     link.setAttribute('aria-controls', 'products-panel');
     link.classList.add('pp-link');
 
+    if (!document.getElementById('pp-styles')) {
+      var st = document.createElement('style');
+      st.id = 'pp-styles';
+      st.textContent = '.nav-list > li.dropdown{display:flex;align-items:center}' +
+        '.pp-toggle{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;margin-inline-start:4px;background:transparent;border:0;border-radius:4px;color:#fff;cursor:pointer;flex:none}' +
+        '.pp-toggle:hover,.pp-toggle:focus-visible{background:rgba(255,255,255,.18);outline:none}' +
+        '.pp-chevron{display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s ease}' +
+        '.pp-toggle[aria-expanded="true"] .pp-chevron{transform:rotate(-135deg) translate(-1px,-1px)}';
+      document.head.appendChild(st);
+    }
     var isAR = document.documentElement.lang === 'ar';
     var toggle = document.createElement('button');
     toggle.type = 'button';
