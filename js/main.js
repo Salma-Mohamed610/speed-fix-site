@@ -412,3 +412,16 @@ toggle.addEventListener('click', () => {
   if (menu && menu.parentNode) menu.parentNode.insertBefore(a, menu);
   else header.appendChild(a);
 })();
+
+/* ===== Products is a plain link: the photo panel replaces the dropdown ===== */
+(function () {
+  var lis = document.querySelectorAll('.nav-list > li.dropdown');
+  for (var i = 0; i < lis.length; i++) {
+    var a = lis[i].querySelector('a');
+    if (!a || !/products/.test(a.getAttribute('href') || '')) continue;
+    var menu = lis[i].querySelector('.dropdown-menu');
+    if (menu && menu.parentNode) menu.parentNode.removeChild(menu);
+    lis[i].classList.add('nav-dropdown-removed');
+    a.removeAttribute('aria-haspopup');
+  }
+})();
