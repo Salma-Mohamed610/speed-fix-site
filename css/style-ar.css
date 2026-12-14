@@ -26,3 +26,10 @@ html[dir="rtl"] .form input[type="email"],html[dir="rtl"] .form input[type="tel"
   .lang-switch{margin-inline-start:0;order:-1}
 }
 @media print{.lang-switch{display:none}}
+
+/* Keep numerals and phone numbers LTR inside Arabic text */
+html[dir="rtl"] bdi{unicode-bidi:isolate}
+/* Hero tagline: never break across a bullet separator */
+html[dir="rtl"] .hero-subtitle{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+html[dir="rtl"] .ar-tag{display:inline-block;white-space:nowrap}
+html[dir="rtl"] .ar-sep{display:inline-block;padding:0 .45em;white-space:nowrap}
