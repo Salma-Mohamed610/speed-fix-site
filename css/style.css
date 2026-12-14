@@ -144,7 +144,8 @@ ul{list-style:none}
 .cert{text-align:center}
 @media (max-width:860px){.two-col,.cards-3{grid-template-columns:1fr}.section{padding:52px 0}}
 
-a.solution-card h3{color:var(--navy)}
+a.solution-card{text-decoration:none}
+a.solution-card h3{color:#fff}
 
 /* ===== Product cards ===== */
 .lead{font-size:18px;color:var(--text);max-width:720px;margin-bottom:32px}
