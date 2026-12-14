@@ -257,3 +257,9 @@ a.solution-card p,.solution-body p{color:#dbe2e9}
 
 .cert-shot .cert-sub{display:block;margin-top:4px;font-size:12px;font-weight:400;font-style:normal;color:#5b6675}
 .cert-gallery{align-items:start}
+
+/* ===== Datasheet pages ===== */
+.ds-top img{background:#0f1f33;border-radius:8px;padding:6px;height:46px;width:46px;object-fit:contain}
+.ds-top a.back{color:#6b7280}
+.ds-top a.back:hover{color:#0f1f33}
+@media print{.ds-top img{background:none !important;padding:0}}
