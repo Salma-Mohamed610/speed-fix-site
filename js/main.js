@@ -321,3 +321,75 @@ toggle.addEventListener('click', () => {
     nodes[i].innerHTML = nodes[i].innerHTML.replace(/(\u00a9|&copy;)\s*\d{4}/, '\u00a9 ' + year);
   }
 })();
+
+/* ===== Products panel: category photo tiles under the Products nav item ===== */
+(function () {
+  var CATS = [
+    ['Fire Fighting Solution', 'fire-fighting.html', 'images/products/fire-fighting/clevis-hanger-ul-listed.jpg'],
+    ['Plumbing Solution', 'plumbing.html', 'images/products/plumbing/pipe-clamp-with-epdm-lining.jpg'],
+    ['HVAC Solution', 'hvac.html', 'images/products/hvac/standard-base.svg'],
+    ['Anti Vibration / Seismic', 'anti-vibration.html', 'images/products/anti-vibration/closed-spring-mount.jpg'],
+    ['Oil & Gas Solution', 'oil-gas.html', 'images/products/oil-gas/beam-clamp.jpg'],
+    ['Solar Solution', 'solar.html', 'images/products/solar/offset-clamp.jpg'],
+    ['Fixation System', 'fixation.html', 'images/products/fixation/shield-anchor.png'],
+    ['Accessories', 'accessories.html', 'images/products/accessories/coupling-nut.jpg']
+  ];
+  function build() {
+    var dropdowns = document.querySelectorAll('.nav-list > li.dropdown');
+    var li = null;
+    for (var i = 0; i < dropdowns.length; i++) {
+      var a = dropdowns[i].querySelector('a');
+      if (a && /products/.test(a.getAttribute('href') || '')) { li = dropdowns[i]; break; }
+    }
+    if (!li || document.querySelector('.products-panel')) return;
+    var header = document.querySelector('.header');
+    var panel = document.createElement('div');
+    panel.className = 'products-panel';
+    panel.id = 'products-panel';
+    panel.setAttribute('role', 'menu');
+    panel.setAttribute('aria-label', 'Product categories');
+    var tiles = CATS.map(function (c) {
+      return '<a class="pp-tile" role="menuitem" href="' + c[1] + '">' +
+        '<span class="pp-photo" style="background-image:url(\'' + c[2] + '\')"></span>' +
+        '<span class="pp-label"><span>' + c[0] + '</span><i>&#8592;</i></span></a>';
+    }).join('');
+    panel.innerHTML = '<div class="pp-inner"><p class="pp-kicker">Browse by category</p><div class="pp-grid">' + tiles + '</div></div>';
+    document.body.appendChild(panel);
+
+    var link = li.querySelector('a');
+    link.setAttribute('aria-haspopup', 'true');
+    link.setAttribute('aria-expanded', 'false');
+    link.setAttribute('aria-controls', 'products-panel');
+
+    function place() {
+      var h = header ? header.getBoundingClientRect().height : 72;
+      panel.style.top = Math.round(h) + 'px';
+    }
+    function open() { place(); panel.classList.add('is-open'); link.setAttribute('aria-expanded', 'true'); }
+    function close() { panel.classList.remove('is-open'); link.setAttribute('aria-expanded', 'false'); }
+    function isOpen() { return panel.classList.contains('is-open'); }
+
+    li.addEventListener('mouseenter', open);
+    li.addEventListener('mouseleave', function () {
+      setTimeout(function () { if (!panel.matches(':hover') && !li.matches(':hover')) close(); }, 120);
+    });
+    panel.addEventListener('mouseleave', function () { setTimeout(function () { if (!li.matches(':hover')) close(); }, 120); });
+    link.addEventListener('click', function (e) {
+      if (window.matchMedia('(hover: none)').matches || e.metaKey || e.ctrlKey) return;
+      e.preventDefault(); isOpen() ? close() : open();
+    });
+    link.addEventListener('focus', open);
+    li.addEventListener('focusout', function (e) {
+      if (!li.contains(e.relatedTarget) && !panel.contains(e.relatedTarget)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) { close(); link.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (isOpen() && !li.contains(e.target) && !panel.contains(e.target)) close();
+    });
+    window.addEventListener('resize', function () { if (isOpen()) place(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
