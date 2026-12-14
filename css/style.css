@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap');
 
-:root{--navy:#0f1f33;--orange:#b53d0c;--orange-dark:#8f2f08;--bg:#f3f5f8;--line:#d5dbe3;--text:#4a5868}
+:root{--navy:#0f1f33;--orange:#6b7280;--orange-dark:#525a66;--bg:#f3f5f8;--line:#d5dbe3;--text:#4a5868}
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -177,7 +177,7 @@ a.solution-card h3{color:var(--navy)}
 .form{display:flex;flex-direction:column;gap:8px}
 .form label{font-weight:600;margin-top:8px}
 .form input,.form select,.form textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;border:1px solid #9aa7b6;border-radius:4px;background:#fff;color:var(--navy)}
-.form input:focus,.form select:focus,.form textarea:focus{outline:3px solid rgba(181,61,12,.35);border-color:var(--orange)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:3px solid rgba(107,114,128,.35);border-color:var(--orange)}
 .form .btn{margin-top:16px;align-self:flex-start;cursor:pointer}
 .form .btn[disabled]{opacity:.65;cursor:default}
 .form-status{margin:14px 0 0;padding:12px 14px;border-radius:4px;font-weight:600;line-height:1.45}
