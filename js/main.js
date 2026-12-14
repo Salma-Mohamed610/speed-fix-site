@@ -18,21 +18,21 @@ var QUOTE_FORM = {
     st.id = 'sf-splash-styles';
     st.textContent =
       '#sf-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;' +
-      'justify-content:center;background:#0f1f33;pointer-events:none;opacity:1;transition:opacity .4s ease;overflow:hidden}' +
+      'justify-content:center;background:#0f1f33;pointer-events:none;opacity:1;transition:opacity .95s ease;overflow:hidden}' +
       '#sf-splash.is-out{opacity:0}' +
       '#sf-splash .sf-logo{display:block;width:104px;height:auto;opacity:0;transform:scale(.96);' +
-      'animation:sfLogoIn .45s ease-out .05s forwards}' +
+      'animation:sfLogoIn .55s ease-out .05s forwards}' +
       '#sf-splash .sf-word{display:flex;align-items:baseline;margin-top:14px;color:#fff;direction:ltr;unicode-bidi:isolate;' +
       'font:700 21px/1 "Archivo","Segoe UI",Arial,sans-serif;letter-spacing:.06em;white-space:nowrap}' +
       '#sf-splash .sf-word span{display:inline-block;opacity:0}' +
-      '#sf-splash .sf-l{transform:translateX(-48px);animation:sfInL .5s cubic-bezier(.22,.61,.36,1) .15s forwards}' +
-      '#sf-splash .sf-r{transform:translateX(48px);animation:sfInR .5s cubic-bezier(.22,.61,.36,1) .15s forwards}' +
+      '#sf-splash .sf-l{transform:translateX(-48px);animation:sfInL 1.1s cubic-bezier(.22,.61,.36,1) .75s forwards}' +
+      '#sf-splash .sf-r{transform:translateX(48px);animation:sfInR 1.1s cubic-bezier(.22,.61,.36,1) .75s forwards}' +
       '#sf-splash .sf-beam{position:absolute;top:30%;left:-25%;width:110px;height:40%;opacity:0;' +
       'background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 48%,rgba(255,255,255,0) 100%);' +
-      'transform:skewX(-18deg);animation:sfBeam .5s ease-in-out .8s}' +
+      'transform:skewX(-18deg);animation:sfBeam .8s ease-in-out 2.35s}' +
       '@keyframes sfLogoIn{to{opacity:1;transform:none}}' +
-      '@keyframes sfInL{to{opacity:1;transform:none}}' +
-      '@keyframes sfInR{to{opacity:1;transform:none}}' +
+      '@keyframes sfInL{0%{opacity:0}18%{opacity:1}to{opacity:1;transform:none}}' +
+      '@keyframes sfInR{0%{opacity:0}18%{opacity:1}to{opacity:1;transform:none}}' +
       '@keyframes sfBeam{0%{opacity:0;left:-25%}20%{opacity:1}100%{opacity:0;left:105%}}' +
       '@media (max-width:520px){#sf-splash .sf-logo{width:84px}#sf-splash .sf-word{font-size:18px;margin-top:12px}}' +
       '#sf-splash.sf-static .sf-logo,#sf-splash.sf-static .sf-word span{opacity:1;transform:none;animation:none}' +
@@ -46,8 +46,8 @@ var QUOTE_FORM = {
       '<div class="sf-word"><span class="sf-l">Speed</span><span class="sf-r">-Fix</span></div>' +
       '<div class="sf-beam"></div>';
     document.body.appendChild(el);
-    var hold = reduce ? 700 : 1320;
-    var gone = reduce ? 1080 : 1760;
+    var hold = reduce ? 900 : 3350;
+    var gone = reduce ? 1400 : 4400;
     setTimeout(function () { el.classList.add('is-out'); }, hold);
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, gone);
   }
