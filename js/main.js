@@ -312,3 +312,12 @@ toggle.addEventListener('click', () => {
       });
   });
 })();
+
+/* Keep the footer copyright year current on every page */
+(function () {
+  var year = new Date().getFullYear();
+  var nodes = document.querySelectorAll('.footer-bottom');
+  for (var i = 0; i < nodes.length; i++) {
+    nodes[i].innerHTML = nodes[i].innerHTML.replace(/(\u00a9|&copy;)\s*\d{4}/, '\u00a9 ' + year);
+  }
+})();
