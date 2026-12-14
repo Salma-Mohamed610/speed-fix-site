@@ -277,8 +277,8 @@ a.solution-card p,.solution-body p{color:#dbe2e9}
 .products-panel .pp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .pp-tile{display:block;border:1px solid #e2e7ee;border-radius:6px;overflow:hidden;background:#fff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
 .pp-tile:hover,.pp-tile:focus-visible{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,31,51,.16);border-color:#c9d1db;outline:none}
-.pp-photo{height:132px;background:#e9edf2 center/contain no-repeat}
-.pp-label{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0f1f33;color:#fff;padding:11px 14px}
+.pp-photo{display:block;height:132px;background:#e9edf2 center/contain no-repeat}
+.pp-label{display:flex;text-decoration:none;align-items:center;justify-content:space-between;gap:8px;background:#0f1f33;color:#fff;padding:11px 14px}
 .pp-label span{font-size:14px;font-weight:700;line-height:1.2}
 .pp-label i{color:#c9d1db;font-style:normal;font-weight:700}
 .pp-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin:0 0 14px}
