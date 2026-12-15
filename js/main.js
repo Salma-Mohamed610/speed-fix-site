@@ -763,7 +763,7 @@ toggle.addEventListener('click', () => {
       'Company: ' + company,
       'Phone: ' + phone + (phone !== phoneRaw ? ' (' + phoneRaw + ')' : ''),
       'Project field: ' + sector,
-      'Project: ' + project,
+      'Project name: ' + project,
       'Came from: ' + source + (product ? ' - ' + product : ''),
       'Page: ' + location.href
     ].join('\n');
