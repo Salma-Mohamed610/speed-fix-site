@@ -833,7 +833,18 @@ toggle.addEventListener('click', () => {
       });
   }
 
+  /* Products page plus the eight product category pages, English and Arabic.
+     Nothing else on the site gets the button. */
+  var CATALOGUE_PAGES = ['products', 'fixation', 'plumbing', 'hvac', 'fire-fighting',
+    'anti-vibration', 'oil-gas', 'solar', 'accessories'];
+
+  function isCataloguePage() {
+    var slug = (location.pathname.split('/').pop() || '').replace(/\.html$/i, '').replace(/-ar$/i, '');
+    return CATALOGUE_PAGES.indexOf(slug) !== -1;
+  }
+
   function buildButtons() {
+    if (!isCataloguePage()) return;
     var hero = document.querySelector('.page-hero .container');
     if (!hero) return;
     var hb = document.createElement('button');
