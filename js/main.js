@@ -540,6 +540,8 @@ toggle.addEventListener('click', () => {
 (function () {
   var AR = document.documentElement.lang === 'ar';
   function t(en, ar) { return AR ? ar : en; }
+  /* Required-field label: the asterisk sits before the name in Arabic, after it in English. */
+  function req(en, ar) { return AR ? '* ' + ar : en + ' *'; }
 
   var SECTORS = [
     ['Fire Fighting', 'حلول مكافحة الحريق'],
@@ -685,13 +687,13 @@ toggle.addEventListener('click', () => {
         '<p class="sf-cat-sub"></p>' +
         '<form class="sf-cat-form" novalidate>' +
           '<div class="sf-cat-status" role="status" aria-live="polite" hidden></div>' +
-          '<label>' + t('Name', 'الاسم') + ' *' +
+          '<label>' + req('Name', 'الاسم') +
             '<input type="text" name="name" autocomplete="name" required></label>' +
-          '<label>' + t('Company', 'اسم الشركة') + ' *' +
+          '<label>' + req('Company', 'اسم الشركة') +
             '<input type="text" name="company" autocomplete="organization" required></label>' +
-          '<label>' + t('Phone', 'رقم التليفون') + ' *' +
+          '<label>' + req('Phone', 'رقم التليفون') +
             '<input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="01012345678" required></label>' +
-          '<label>' + t('Project field', 'مجال المشروع') + ' *' +
+          '<label>' + req('Project field', 'مجال المشروع') +
             '<select name="sector" required><option value="">' + t('Select a field', 'اختر المجال') + '</option>' + sectors + '</select></label>' +
           '<label>' + t('Project (optional)', 'المشروع (اختياري)') +
             '<input type="text" name="project"></label>' +
