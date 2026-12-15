@@ -532,3 +532,322 @@ toggle.addEventListener('click', () => {
     a.removeAttribute('aria-haspopup');
   }
 })();
+
+/* ===== Ask for Catalogue: one request button in the page hero of the products
+   page and every category page (English and Arabic). Destination is the same
+   pair of values the quote form uses (QUOTE_FORM at the top of this file), so
+   switching it later is one edit. */
+(function () {
+  var AR = document.documentElement.lang === 'ar';
+  function t(en, ar) { return AR ? ar : en; }
+
+  var SECTORS = [
+    ['Fire Fighting', 'حلول مكافحة الحريق'],
+    ['Plumbing', 'حلول السباكة'],
+    ['HVAC', 'حلول التكييف والتهوية'],
+    ['Anti Vibration / Seismic', 'حلول مقاومة الاهتزاز والزلازل'],
+    ['Oil & Gas', 'حلول النفط والغاز'],
+    ['Solar', 'حلول الطاقة الشمسية'],
+    ['Fixation', 'أنظمة التثبيت'],
+    ['Accessories', 'ملحقات'],
+    ['Other', 'أخرى']
+  ];
+
+  var CSS = '' +
+    '.sf-cat-hero{margin-top:18px}' +
+    '.sf-cat-overlay{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;' +
+    'padding:16px;background:rgba(6,14,23,.62);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}' +
+    '.sf-cat-overlay.is-open{opacity:1;visibility:visible}' +
+    '.sf-cat-modal{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow-y:auto;' +
+    '-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;border-radius:6px;' +
+    'box-shadow:0 30px 60px rgba(6,14,23,.35);padding:26px 24px 22px;transform:translateY(8px);transition:transform .18s ease}' +
+    '.sf-cat-overlay.is-open .sf-cat-modal{transform:none}' +
+    '.sf-cat-close{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border:0;background:transparent;' +
+    'font-size:22px;line-height:1;color:#6b7280;cursor:pointer;border-radius:4px}' +
+    '.sf-cat-close:hover,.sf-cat-close:focus-visible{background:var(--bg);outline:none}' +
+    '.sf-cat-modal h2{font-size:22px;line-height:1.25;margin:0 0 6px;padding-inline-end:36px;color:var(--navy)}' +
+    '.sf-cat-sub{margin:0 0 18px;font-size:13px;color:#6b7280}' +
+    '.sf-cat-sub b{color:var(--navy)}' +
+    '.sf-cat-form label{display:block;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--navy)}' +
+    '.sf-cat-form input,.sf-cat-form select,.sf-cat-form textarea{display:block;width:100%;margin-top:6px;' +
+    'min-height:44px;padding:10px 12px;font:400 15px/1.4 "Archivo",Arial,sans-serif;color:var(--navy);' +
+    'background:#fff;border:1.5px solid var(--line);border-radius:4px}' +
+    '.sf-cat-form textarea{min-height:64px;resize:vertical}' +
+    '.sf-cat-form input:focus,.sf-cat-form select:focus,.sf-cat-form textarea:focus{outline:none;border-color:var(--navy)}' +
+    '.sf-cat-form [aria-invalid="true"]{border-color:#c0392b}' +
+    '.sf-cat-err{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#c0392b}' +
+    '.sf-cat-form .btn{width:100%;margin-top:6px}' +
+    '.sf-cat-status{margin:0 0 12px;padding:10px 12px;font-size:13px;border-radius:4px}' +
+    '.sf-cat-status.is-info{background:var(--bg);color:var(--text)}' +
+    '.sf-cat-status.is-error{background:#fdecea;color:#a02c1f}' +
+    '.sf-cat-status.is-success{background:#eaf5ec;color:#1d6b33}' +
+    '.sf-cat-status a{text-decoration:underline;font-weight:600}' +
+    '.sf-cat-done{text-align:center;padding:10px 4px 4px}' +
+    '.sf-cat-done h2{margin-bottom:10px}' +
+    '.sf-cat-done p{margin:0 0 18px;color:var(--text)}' +
+    '.sf-cat-done .sf-cat-tick{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;' +
+    'margin-bottom:14px;border-radius:50%;background:#eaf5ec;color:#1d6b33;font-size:24px}' +
+    'body.sf-cat-locked{overflow:hidden}' +
+    '@media (max-width:520px){.sf-cat-modal{padding:22px 16px 18px;max-height:calc(100vh - 16px)}' +
+    '.sf-cat-overlay{padding:8px}.sf-cat-modal h2{font-size:19px}}';
+
+  function addCss() {
+    if (document.getElementById('sf-cat-css')) return;
+    var st = document.createElement('style');
+    st.id = 'sf-cat-css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function pageCategory() {
+    var h1 = document.querySelector('.page-hero h1, .hero h1');
+    var txt = h1 ? h1.textContent.trim() : '';
+    if (!txt) return document.title.split('|')[0].trim();
+    return txt;
+  }
+
+  function openModal(source, product) {
+    var overlay = ensureModal();
+    var sub = overlay.querySelector('.sf-cat-sub');
+    var label = source + (product ? ' · ' + product : '');
+    sub.innerHTML = t('Request for: ', 'الطلب على: ') + '<b>' + label + '</b>';
+    overlay._source = source;
+    overlay._product = product || '';
+    var form = overlay.querySelector('.sf-cat-form');
+    form.reset();
+    form.hidden = false;
+    overlay.querySelector('.sf-cat-done').hidden = true;
+    overlay.querySelector('.sf-cat-status').hidden = true;
+    clearErrors(form);
+    overlay.classList.add('is-open');
+    overlay.hidden = false;
+    document.body.classList.add('sf-cat-locked');
+    overlay._opener = document.activeElement;
+    setTimeout(function () {
+      var first = form.querySelector('input[name="name"]');
+      if (first) first.focus();
+    }, 60);
+  }
+
+  function closeModal() {
+    var overlay = document.getElementById('sf-cat-overlay');
+    if (!overlay) return;
+    overlay.classList.remove('is-open');
+    document.body.classList.remove('sf-cat-locked');
+    setTimeout(function () { overlay.hidden = true; }, 180);
+    if (overlay._opener && overlay._opener.focus) overlay._opener.focus();
+  }
+
+  function clearErrors(form) {
+    Array.prototype.forEach.call(form.querySelectorAll('.sf-cat-err'), function (e) { e.remove(); });
+    Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (e) { e.removeAttribute('aria-invalid'); });
+  }
+
+  function fieldError(input, msg) {
+    input.setAttribute('aria-invalid', 'true');
+    var span = document.createElement('span');
+    span.className = 'sf-cat-err';
+    span.textContent = msg;
+    input.parentNode.appendChild(span);
+  }
+
+  // Accepts Egyptian numbers as 01xxxxxxxxx, 1xxxxxxxxx, +201xxxxxxxxx,
+  // 00201xxxxxxxxx, with spaces, dashes or brackets, and landlines with an area code.
+  function normalisePhone(raw) {
+    var v = (raw || '').replace(/[^\d+]/g, '');
+    if (!v) return '';
+    if (v.indexOf('00') === 0) v = '+' + v.slice(2);
+    if (v.indexOf('+') === 0) {
+      if (v.indexOf('+20') === 0) v = v.slice(3);
+      else return '';
+    }
+    if (v.charAt(0) === '0') v = v.slice(1);
+    if (!/^(1[0125]\d{8}|[2-9]\d{7,8})$/.test(v)) return '';
+    return '+20' + v;
+  }
+
+  function ensureModal() {
+    var existing = document.getElementById('sf-cat-overlay');
+    if (existing) return existing;
+
+    var sectors = SECTORS.map(function (s) {
+      return '<option value="' + s[0] + '">' + (AR ? s[1] : s[0]) + '</option>';
+    }).join('');
+
+    var overlay = document.createElement('div');
+    overlay.className = 'sf-cat-overlay';
+    overlay.id = 'sf-cat-overlay';
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="sf-cat-modal" role="dialog" aria-modal="true" aria-labelledby="sf-cat-title">' +
+        '<button type="button" class="sf-cat-close" aria-label="' + t('Close', 'إغلاق') + '">&times;</button>' +
+        '<h2 id="sf-cat-title">' + t('Ask for Catalogue', 'اطلب الكتالوج') + '</h2>' +
+        '<p class="sf-cat-sub"></p>' +
+        '<form class="sf-cat-form" novalidate>' +
+          '<div class="sf-cat-status" role="status" aria-live="polite" hidden></div>' +
+          '<label>' + t('Name', 'الاسم') + ' *' +
+            '<input type="text" name="name" autocomplete="name" required></label>' +
+          '<label>' + t('Company', 'اسم الشركة') + ' *' +
+            '<input type="text" name="company" autocomplete="organization" required></label>' +
+          '<label>' + t('Phone', 'رقم التليفون') + ' *' +
+            '<input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="01012345678" required></label>' +
+          '<label>' + t('Project field', 'مجال المشروع') + ' *' +
+            '<select name="sector" required><option value="">' + t('Select a field', 'اختر المجال') + '</option>' + sectors + '</select></label>' +
+          '<label>' + t('Project (optional)', 'المشروع (اختياري)') +
+            '<input type="text" name="project"></label>' +
+          '<button type="submit" class="btn btn-primary">' + t('Send request', 'إرسال الطلب') + '</button>' +
+        '</form>' +
+        '<div class="sf-cat-done" hidden>' +
+          '<div class="sf-cat-tick">&#10003;</div>' +
+          '<h2>' + t('Request sent', 'تم إرسال الطلب') + '</h2>' +
+          '<p class="sf-cat-done-text"></p>' +
+          '<button type="button" class="btn btn-primary sf-cat-again">' + t('Close', 'إغلاق') + '</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    overlay.querySelector('.sf-cat-close').addEventListener('click', closeModal);
+    overlay.querySelector('.sf-cat-again').addEventListener('click', closeModal);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (overlay.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+      if (e.key === 'Tab') {
+        var f = overlay.querySelectorAll('button, input, select, textarea, a[href]');
+        var list = Array.prototype.filter.call(f, function (el) { return !el.disabled && el.offsetParent !== null; });
+        if (!list.length) return;
+        var first = list[0], last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    var form = overlay.querySelector('.sf-cat-form');
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      submit(overlay, form);
+    });
+    return overlay;
+  }
+
+  function status(overlay, kind, html) {
+    var el = overlay.querySelector('.sf-cat-status');
+    el.className = 'sf-cat-status is-' + kind;
+    el.innerHTML = html;
+    el.hidden = false;
+  }
+
+  function submit(overlay, form) {
+    clearErrors(form);
+    var name = form.name.value.trim();
+    var company = form.company.value.trim();
+    var phoneRaw = form.phone.value.trim();
+    var sector = form.sector.value;
+    var project = form.project.value.trim();
+
+    var bad = false;
+    if (!name) { fieldError(form.name, t('Please enter your name.', 'برجاء إدخال الاسم.')); bad = true; }
+    if (!company) { fieldError(form.company, t('Please enter your company.', 'برجاء إدخال اسم الشركة.')); bad = true; }
+    var phone = normalisePhone(phoneRaw);
+    if (!phone) { fieldError(form.phone, t('Enter an Egyptian phone number, for example 01012345678.', 'أدخل رقم تليفون مصري، مثال 01012345678.')); bad = true; }
+    if (!sector) { fieldError(form.sector, t('Please choose the project field.', 'برجاء اختيار مجال المشروع.')); bad = true; }
+    if (bad) {
+      var firstBad = form.querySelector('[aria-invalid="true"]');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    var source = overlay._source || '';
+    var product = overlay._product || '';
+    var subject = 'Catalogue request - ' + source + (product ? ' - ' + product : '');
+
+    var body = [
+      'Catalogue request',
+      'Name: ' + name,
+      'Company: ' + company,
+      'Phone: ' + phone + (phone !== phoneRaw ? ' (' + phoneRaw + ')' : ''),
+      'Project field: ' + sector,
+      'Project: ' + project,
+      'Came from: ' + source + (product ? ' - ' + product : ''),
+      'Page: ' + location.href
+    ].join('\n');
+
+    var mailto = 'mailto:' + QUOTE_FORM.fallbackEmail +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+
+    var data = new FormData();
+    data.append('name', name);
+    data.append('company', company);
+    data.append('phone', phone);
+    data.append('project_field', sector);
+    data.append('project', project);
+    data.append('request_type', 'Catalogue request');
+    data.append('came_from', source);
+    data.append('product', product);
+    data.append('page', location.href);
+    data.append('message', body);
+    data.append('subject', subject);
+    data.append('_subject', subject);
+
+    var btn = form.querySelector('button[type="submit"]');
+    var btnLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = t('Sending...', 'جارٍ الإرسال...');
+    status(overlay, 'info', t('Sending your request...', 'جارٍ إرسال طلبك...'));
+
+    if (!QUOTE_FORM.endpoint) { window.location.href = mailto; return; }
+
+    fetch(QUOTE_FORM.endpoint, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (json) { return { ok: res.ok, json: json }; });
+      })
+      .then(function (out) {
+        if (!out.ok) {
+          var msg = out.json && out.json.errors && out.json.errors[0] && out.json.errors[0].message;
+          throw new Error(msg || 'Submission failed');
+        }
+        var first = name.split(' ')[0];
+        form.hidden = true;
+        var done = overlay.querySelector('.sf-cat-done');
+        done.querySelector('.sf-cat-done-text').textContent = AR
+          ? 'شكراً ' + first + '، وصلنا طلب الكتالوج وهنرجع لك في أقرب وقت.'
+          : 'Thanks, ' + first + '! We have your catalogue request and will be in touch shortly.';
+        done.hidden = false;
+        var again = done.querySelector('.sf-cat-again');
+        if (again) again.focus();
+      })
+      .catch(function () {
+        status(overlay, 'error', (AR
+          ? 'تعذّر إرسال الطلب الآن. برجاء المحاولة بعد قليل، أو راسلنا على '
+          : 'Sorry, the request could not be sent just now. Please try again in a moment, or email us at ') +
+          '<a href="' + mailto + '">' + QUOTE_FORM.fallbackEmail + '</a>.');
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = btnLabel;
+      });
+  }
+
+  function buildButtons() {
+    var hero = document.querySelector('.page-hero .container');
+    if (!hero) return;
+    var hb = document.createElement('button');
+    hb.type = 'button';
+    hb.className = 'btn btn-primary sf-cat-hero';
+    hb.textContent = t('Ask for Catalogue', 'اطلب الكتالوج');
+    hb.addEventListener('click', function () { openModal(pageCategory(), ''); });
+    hero.appendChild(hb);
+  }
+
+  function init() {
+    addCss();
+    buildButtons();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
