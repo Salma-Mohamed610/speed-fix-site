@@ -567,9 +567,7 @@ toggle.addEventListener('click', () => {
     '.sf-cat-close{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border:0;background:transparent;' +
     'font-size:22px;line-height:1;color:#6b7280;cursor:pointer;border-radius:4px}' +
     '.sf-cat-close:hover,.sf-cat-close:focus-visible{background:var(--bg);outline:none}' +
-    '.sf-cat-modal h2{font-size:22px;line-height:1.25;margin:0 0 6px;padding-inline-end:36px;color:var(--navy)}' +
-    '.sf-cat-sub{margin:0 0 18px;font-size:13px;color:#6b7280}' +
-    '.sf-cat-sub b{color:var(--navy)}' +
+    '.sf-cat-modal h2{font-size:22px;line-height:1.25;margin:0 0 22px;padding-inline-end:36px;color:var(--navy)}' +
     '.sf-cat-form label{display:block;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--navy)}' +
     '.sf-cat-form input,.sf-cat-form select,.sf-cat-form textarea{display:block;width:100%;margin-top:6px;' +
     'min-height:44px;padding:10px 12px;font:400 15px/1.4 "Archivo",Arial,sans-serif;color:var(--navy);' +
@@ -610,9 +608,6 @@ toggle.addEventListener('click', () => {
 
   function openModal(source, product) {
     var overlay = ensureModal();
-    var sub = overlay.querySelector('.sf-cat-sub');
-    var label = source + (product ? ' · ' + product : '');
-    sub.innerHTML = t('Request for: ', 'الطلب على: ') + '<b>' + label + '</b>';
     overlay._source = source;
     overlay._product = product || '';
     var form = overlay.querySelector('.sf-cat-form');
@@ -684,7 +679,6 @@ toggle.addEventListener('click', () => {
       '<div class="sf-cat-modal" role="dialog" aria-modal="true" aria-labelledby="sf-cat-title">' +
         '<button type="button" class="sf-cat-close" aria-label="' + t('Close', 'إغلاق') + '">&times;</button>' +
         '<h2 id="sf-cat-title">' + t('Ask for Catalogue', 'اطلب الكتالوج') + '</h2>' +
-        '<p class="sf-cat-sub"></p>' +
         '<form class="sf-cat-form" novalidate>' +
           '<div class="sf-cat-status" role="status" aria-live="polite" hidden></div>' +
           '<label>' + req('Name', 'الاسم') +
