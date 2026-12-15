@@ -692,7 +692,7 @@ toggle.addEventListener('click', () => {
           '<label>' + req('Company', 'اسم الشركة') +
             '<input type="text" name="company" autocomplete="organization" required></label>' +
           '<label>' + req('Phone', 'رقم التليفون') +
-            '<input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="01012345678" required></label>' +
+            '<input type="tel" name="phone" inputmode="tel" autocomplete="tel" required></label>' +
           '<label>' + req('Project field', 'مجال المشروع') +
             '<select name="sector" required><option value="">' + t('Select a field', 'اختر المجال') + '</option>' + sectors + '</select></label>' +
           '<label>' + t('Project (optional)', 'المشروع (اختياري)') +
