@@ -21,3 +21,17 @@
   .solution-card::after{content:"\2192";color:var(--orange);font-weight:700;flex:0 0 auto;font-size:16px}
   html[dir="rtl"] .solution-card::after{content:"\2190"}
 }
+
+/* Batch 3b — phones: the header Products panel becomes a plain text list too */
+@media (max-width:760px){
+ .products-panel .pp-inner{padding:10px 16px 14px}
+ .products-panel .pp-kicker{margin:0 0 4px;font-size:10px}
+ .products-panel .pp-grid{display:block}
+ .products-panel .pp-tile{display:block;border:0;border-bottom:1px solid #e2e7ee;border-radius:0;background:transparent;transform:none;box-shadow:none}
+ .products-panel .pp-tile:last-child{border-bottom:0}
+ .products-panel .pp-tile:hover,.products-panel .pp-tile:focus-visible{transform:none;box-shadow:none;border-color:#e2e7ee}
+ .products-panel .pp-photo{display:none}
+ .products-panel .pp-label{background:transparent;color:#0f1f33;padding:14px 2px}
+ .products-panel .pp-label span{font-size:16px;font-weight:700;color:#0f1f33}
+ .products-panel .pp-label i{color:#6b7280;font-size:15px}
+}
