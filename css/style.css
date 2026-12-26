@@ -66,9 +66,7 @@ ul{list-style:none}
 .solution-card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(15,31,51,.24)}
 .solution-icon{width:56px;height:56px;background:var(--bg);border-bottom:4px solid var(--orange);border-radius:4px;display:flex;align-items:center;justify-content:center}
 .solution-icon img,.solution-icon svg{width:32px;height:32px}
-.solution-card h3{font-size:20px;line-height:1.3;color:#fff}
-.solution-card p{color:#dbe2e9;font-size:15px;flex:1}
-.solution-card .learn-more{color:#c9d1db;font-weight:600}
+.solution-card .learn-more{color:--navy;font-weight:600}
 .learn-more{color:var(--orange);font-weight:600}
 
 /* Why us */
