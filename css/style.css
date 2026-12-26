@@ -66,8 +66,8 @@ ul{list-style:none}
 .solution-card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(15,31,51,.24)}
 .solution-icon{width:56px;height:56px;background:var(--bg);border-bottom:4px solid var(--orange);border-radius:4px;display:flex;align-items:center;justify-content:center}
 .solution-icon img,.solution-icon svg{width:32px;height:32px}
-.solution-card .learn-more{color:#fff;font-weight:600}
-.learn-more{color:var(#fff);font-weight:600}
+.solution-card .learn-more{color:#ffff;font-weight:700}
+.learn-more{color:var(#ffff);font-weight:600}
 
 /* Why us */
 .why-card{border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:4px;padding:28px 22px}
