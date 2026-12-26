@@ -1,0 +1,54 @@
+/* Batch 3 — full-width layout on large screens */
+@media (min-width:1200px){
+  .container{max-width:none;padding-left:clamp(20px,2.2vw,64px);padding-right:clamp(20px,2.2vw,64px)}
+}
+@media (min-width:1500px){
+  .solution-photo{height:190px}
+  .solutions-grid{gap:24px}
+}
+
+/* Batch 3 — phones: solutions as a plain text list, no images */
+@media (max-width:760px){
+  .solutions-grid{display:block}
+  .solution-card{display:flex;flex-direction:row;align-items:center;gap:12px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:visible;padding:15px 2px;transform:none;box-shadow:none}
+  .solution-card:hover{transform:none;box-shadow:none}
+  .solution-photo,.solution-icon{display:none}
+  .solution-body{padding:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex:1}
+  .solution-body p{display:none}
+  .solutions-grid .solution-card .solution-body h3{font-size:16px;font-weight:600;color:var(--navy);margin:0;line-height:1.35}
+  .solution-card span.learn-more{display:none}
+  .solutions-grid .solution-card .solution-body>a.learn-more{display:block;color:var(--navy);font-weight:600;font-size:16px;line-height:1.35}
+  .solution-card::after{content:"\2192";color:var(--orange);font-weight:700;flex:0 0 auto;font-size:16px}
+  html[dir="rtl"] .solution-card::after{content:"\2190"}
+}
+
+/* Batch 3b — phones: the header Products panel becomes a plain text list too */
+@media (max-width:760px){
+ .products-panel .pp-inner{padding:10px 16px 14px}
+ .products-panel .pp-kicker{margin:0 0 4px;font-size:10px}
+ .products-panel .pp-grid{display:block}
+ .products-panel .pp-tile{display:block;border:0;border-bottom:1px solid #e2e7ee;border-radius:0;background:transparent;transform:none;box-shadow:none}
+ .products-panel .pp-tile:last-child{border-bottom:0}
+ .products-panel .pp-tile:hover,.products-panel .pp-tile:focus-visible{transform:none;box-shadow:none;border-color:#e2e7ee}
+ .products-panel .pp-photo{display:none}
+ .products-panel .pp-label{background:transparent;color:#0f1f33;padding:14px 2px}
+ .products-panel .pp-label span{font-size:16px;font-weight:700;color:#0f1f33}
+ .products-panel .pp-label i{color:#6b7280;font-size:15px}
+}
+
+/* Batch 3c — phones: the categories live inside the three-line menu as a plain list */
+@media (max-width:760px){
+ .products-panel{display:none !important}
+ .nav-list > li.dropdown{display:block !important}
+ .nav-list > li.dropdown > a{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+ .nav-list > li.dropdown > a::after{display:block !important;content:"\2304";font-size:13px;color:#9aa3ae;margin-inline-start:8px}
+ .nav-list > li.dropdown.b3-open > a::after{content:"\2303"}
+ .pp-toggle{display:none !important}
+ .b3-cat-list{display:none;list-style:none;margin:0;padding:0 0 8px}
+ .nav-list > li.dropdown.b3-open .b3-cat-list{display:block}
+ .b3-cat-list a{display:flex;align-items:center;justify-content:space-between;padding:11px 0 11px 12px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:500;text-decoration:none}
+ .b3-cat-list a::after{content:"\2192";color:#9aa3ae;font-weight:700;font-size:14px}
+ html[dir="rtl"] .b3-cat-list a::after{content:"\2190"}
+ .b3-cat-list li:last-child a{border-bottom:0}
+ .nav-list > li.dropdown.b3-open > a{color:#fff;font-weight:700}
+}
