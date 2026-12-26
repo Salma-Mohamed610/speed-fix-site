@@ -1,0 +1,23 @@
+/* Batch 3 — full-width layout on large screens */
+@media (min-width:1200px){
+  .container{max-width:none;padding-left:clamp(20px,2.2vw,64px);padding-right:clamp(20px,2.2vw,64px)}
+}
+@media (min-width:1500px){
+  .solution-photo{height:190px}
+  .solutions-grid{gap:24px}
+}
+
+/* Batch 3 — phones: solutions as a plain text list, no images */
+@media (max-width:760px){
+  .solutions-grid{display:block}
+  .solution-card{display:flex;flex-direction:row;align-items:center;gap:12px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:visible;padding:15px 2px;transform:none;box-shadow:none}
+  .solution-card:hover{transform:none;box-shadow:none}
+  .solution-photo,.solution-icon{display:none}
+  .solution-body{padding:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex:1}
+  .solution-body p{display:none}
+  .solutions-grid .solution-card .solution-body h3{font-size:16px;font-weight:600;color:var(--navy);margin:0;line-height:1.35}
+  .solution-card span.learn-more{display:none}
+  .solutions-grid .solution-card .solution-body>a.learn-more{display:block;color:var(--navy);font-weight:600;font-size:16px;line-height:1.35}
+  .solution-card::after{content:"\2192";color:var(--orange);font-weight:700;flex:0 0 auto;font-size:16px}
+  html[dir="rtl"] .solution-card::after{content:"\2190"}
+}
