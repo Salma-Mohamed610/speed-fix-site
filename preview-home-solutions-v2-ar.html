@@ -16,8 +16,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 <style>
-.solutions-grid .solution-card .solution-photo{background-size:cover!important;background-position:center!important;background-color:#cfd8e3!important;background-blend-mode:multiply;filter:grayscale(1) contrast(1.06);padding:0!important;background-origin:border-box!important}
-.solutions-grid .solution-card:hover .solution-photo{filter:grayscale(.2) contrast(1.02)}
+.solutions-grid .solution-card .solution-photo{background-size:cover!important;background-position:center!important;padding:0!important;background-origin:border-box!important;transition:transform .45s ease}
+.solutions-grid .solution-card{overflow:hidden}
+.solutions-grid .solution-card:hover .solution-photo{transform:scale(1.05)}
 .pv-badge{position:fixed;right:14px;bottom:14px;z-index:9999;background:#0f1f33;color:#fff;font:600 12px/1 Arial,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);letter-spacing:.08em}
 </style>
 </head>
@@ -154,17 +155,17 @@
         </div>
 
         <div class="solution-card">
-          <div class="solution-photo" style="background-image:url('images/solutions/plumbing.jpg')"></div>
+          <div class="solution-photo" style="background-image:url('images/solutions/plumbing-c.jpg')"></div>
           <div class="solution-body"><a href="plumbing-ar.html" class="learn-more">حلول السباكة</a></div>
         </div>
 
         <div class="solution-card">
-          <div class="solution-photo" style="background-image:url('images/solutions/hvac.jpg')"></div>
+          <div class="solution-photo" style="background-image:url('images/solutions/hvac-c.jpg')"></div>
           <div class="solution-body"><a href="hvac-ar.html" class="learn-more">حلول التكييف والتهوية</a></div>
         </div>
 
         <div class="solution-card">
-          <div class="solution-photo" style="background-image:url('images/solutions/anti-vibration.jpg')"></div>
+          <div class="solution-photo" style="background-image:url('images/solutions/anti-vibration-c.jpg')"></div>
           <div class="solution-body"><a href="anti-vibration-ar.html" class="learn-more">حلول مقاومة الاهتزاز</a></div>
         </div>
 
@@ -184,7 +185,7 @@
         </div>
 
         <div class="solution-card">
-          <div class="solution-photo" style="background-image:url('images/solutions/accessories.jpg')"></div>
+          <div class="solution-photo" style="background-image:url('images/solutions/accessories-c.jpg')"></div>
           <div class="solution-body"><a href="accessories-ar.html" class="learn-more">ملحقات</a></div>
         </div>
 
