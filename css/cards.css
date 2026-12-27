@@ -34,3 +34,8 @@
   .solutions-grid .solution-card .solution-body h3,
   .solutions-grid .solution-card .solution-body .learn-more{font-size:17px}
 }
+
+/* solution cards: category photography */
+.solutions-grid .solution-card{overflow:hidden}
+.solutions-grid .solution-card .solution-photo{background-size:cover;background-position:center;background-color:#e9edf2;padding:0;background-origin:border-box;transition:transform .45s ease}
+.solutions-grid .solution-card:hover .solution-photo{transform:scale(1.05)}
