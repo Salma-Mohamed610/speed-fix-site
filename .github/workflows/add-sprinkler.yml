@@ -1,0 +1,135 @@
+name: Add sprinkler hanger product
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  add:
+    if: "!contains(github.event.head_commit.message, '[sprink1]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch media
+        run: |
+          set -e
+          curl -sL --retry 3 -o /tmp/sp.mp4 "https://drive.google.com/uc?export=download&id=1e_C_M-CMhcnKpUNEWHlt1d2Rr8gdIAlC"
+          s=$(stat -c%s /tmp/sp.mp4); echo "video bytes $s"; [ "$s" -gt 100000 ]
+          mkdir -p videos
+          ffmpeg -y -v error -i /tmp/sp.mp4 -vf "scale=1280:-2:flags=bicubic,fps=30" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -movflags +faststart -an videos/sprinkler-hanger.mp4
+          echo "encoded $(stat -c%s videos/sprinkler-hanger.mp4)"
+          curl -sL --retry 3 -o images/products/fire-fighting/sprinkler-hanger.png "https://www.speed-fix.com/wp-content/uploads/2023/05/sprinkler_Camera_SOLIDWORKS-Viewport-1024x819.png"
+          s2=$(stat -c%s images/products/fire-fighting/sprinkler-hanger.png); echo "image bytes $s2"; [ "$s2" -gt 20000 ]
+      - name: Build pages and cards
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          
+          IMG = 'images/products/fire-fighting/sprinkler-hanger.png'
+          VID = 'videos/sprinkler-hanger.mp4'
+          
+          SPECS_EN = (
+           '<dl class="pdp-specs"><dt>Construction</dt><dd>Consists of a piece of carbon steel shaped to support the pipe, giving double thickness at the support. Vertical adjustment is possible once the pipe is in place; the knurled swivel nut gives a gripping surface when adjusting pipe elevation. Most suitable for fire extinguishing pipe installation</dd>'
+           '<dt>Materials</dt><dd>Galvanized Carbon Steel and any other materials can be provided upon request</dd>'
+           '<dt>Approvals</dt><dd>Manufactured to follow specifications MSS SP-69 &amp; SP-58 Type 10. Manufactured to comply with NFPA 13</dd>'
+           '<dt>Finish</dt><dd>Plain, Electro-Galvanized, Hot Dip Galvanized</dd>'
+           '<dt>Max temperature</dt><dd>343°C</dd>'
+           '<dt>Sizes &amp; max load</dt><dd>3/4" 1.7 kN · 1" 1.7 kN · 1 1/4" 1.7 kN · 1 1/2" 1.7 kN · 2" 1.7 kN · 2 1/2" 2.6 kN · 3" 2.6 kN · 4" 4.4 kN · 6" 5.5 kN · 8" 5.5 kN · 10" 5.5 kN</dd></dl>'
+          )
+          
+          SPECS_AR = (
+           '<dl class="pdp-specs"><dt>التكوين</dt><dd>يتكوّن من قطعة صلب كربوني مشكّلة لحمل الماسورة، بسماكة مضاعفة عند نقطة الدعم. ويمكن الضبط الرأسي بعد تركيب الماسورة، والصامولة الدوّارة المُسنّنة تعطي سطحاً ثابتاً للقبض أثناء ضبط منسوب الماسورة. وهو الأنسب لتركيب مواسير مكافحة الحريق</dd>'
+           '<dt>المواد</dt><dd>صلب كربوني مجلفن، ويمكن توفير مواد أخرى عند الطلب</dd>'
+           '<dt>الاعتمادات</dt><dd>مصنّع وفق مواصفات MSS SP-69 &amp; SP-58 Type 10، ومتوافق مع NFPA 13</dd>'
+           '<dt>التشطيب</dt><dd>عادي، مجلفن كهربائياً، مجلفن بالغمر الساخن</dd>'
+           '<dt>أقصى درجة حرارة</dt><dd>343°C</dd>'
+           '<dt>المقاسات وأقصى حمل</dt><dd>3/4" 1.7 kN · 1" 1.7 kN · 1 1/4" 1.7 kN · 1 1/2" 1.7 kN · 2" 1.7 kN · 2 1/2" 2.6 kN · 3" 2.6 kN · 4" 4.4 kN · 6" 5.5 kN · 8" 5.5 kN · 10" 5.5 kN</dd></dl>'
+          )
+          
+          def make_page(src, dst, subs, specs):
+              t = pathlib.Path(src).read_text(encoding='utf-8')
+              for a, b in subs:
+                  if a not in t:
+                      raise SystemExit('missing string in %s: %s' % (src, a[:60]))
+                  t = t.replace(a, b)
+              t2, n = re.subn(r'<dl class="pdp-specs">.*?</dl>', specs, t, flags=re.S)
+              if n != 1:
+                  raise SystemExit('specs block not replaced in %s (n=%d)' % (src, n))
+              t = t2
+              t, n = re.subn(r'\n\s*<a class="learn-more pdp-ds"[^>]*>[^<]*</a>', '', t)
+              if n != 1:
+                  raise SystemExit('datasheet link not found in %s (n=%d)' % (src, n))
+              pathlib.Path(dst).write_text(t, encoding='utf-8')
+              print('wrote', dst, len(t))
+          
+          # English page
+          make_page('fire-fighting-clevis-hanger.html', 'fire-fighting-sprinkler-hanger.html', [
+           ('<title>Clevis Hanger UL Listed | Speed-Fix</title>', '<title>Sprinkler Hanger | Speed-Fix</title>'),
+           ('<meta name="description" content="Designed for suspension of insulated or non-insulated stationary pipes">',
+            '<meta name="description" content="Designed to suspend non-insulated stationary pipes and sprinkler system installation">'),
+           ('<h1>Clevis Hanger UL Listed</h1>', '<h1>Sprinkler Hanger</h1>'),
+           ('<img src="images/products/fire-fighting/clevis-hanger-ul-listed.jpg" alt="Clevis Hanger UL Listed">',
+            '<img src="' + IMG + '" alt="Sprinkler Hanger">'),
+           ('<p class="pdp-text">Designed for suspension of insulated or non-insulated stationary pipes</p>',
+            '<p class="pdp-text">Designed to suspend non-insulated stationary pipes and sprinkler system installation</p>'),
+           ('videos/clevis-hanger.mp4', VID),
+          ], SPECS_EN)
+          
+          # Arabic page
+          make_page('fire-fighting-clevis-hanger-ar.html', 'fire-fighting-sprinkler-hanger-ar.html', [
+           ('<title>Clevis Hanger UL Listed | Speed-Fix</title>', '<title>Sprinkler Hanger | Speed-Fix</title>'),
+           ('<meta name="description" content="مصمم لتعليق المواسير الثابتة المعزولة وغير المعزولة">',
+            '<meta name="description" content="مصمم لتعليق المواسير الثابتة غير المعزولة وتركيب أنظمة الرشاشات">'),
+           ('<h1>Clevis Hanger UL Listed</h1>', '<h1>Sprinkler Hanger</h1>'),
+           ('<img src="images/products/fire-fighting/clevis-hanger-ul-listed.jpg" alt="Clevis Hanger UL Listed">',
+            '<img src="' + IMG + '" alt="Sprinkler Hanger">'),
+           ('<p class="pdp-text">مصمم لتعليق المواسير الثابتة المعزولة وغير المعزولة</p>',
+            '<p class="pdp-text">مصمم لتعليق المواسير الثابتة غير المعزولة وتركيب أنظمة الرشاشات</p>'),
+           ('videos/clevis-hanger.mp4', VID),
+          ], SPECS_AR)
+          
+          # Category cards: insert before the Swivl Hanger card
+          CARD_EN = '''                <div class="product-card">
+                    <div class="product-image"><img src="''' + IMG + '''" alt="Sprinkler Hanger" loading="lazy"></div>
+                    <h3>Sprinkler Hanger</h3>
+                    <p class="product-desc">Designed to suspend non-insulated stationary pipes and sprinkler system installation</p>
+                    <div class="card-links">
+                      <a class="learn-more specs-link" href="fire-fighting-sprinkler-hanger.html">Specifications &rarr;</a>
+                    </div>
+                  </div>
+          '''
+          CARD_AR = '''                <div class="product-card">
+                    <div class="product-image"><img src="''' + IMG + '''" alt="Sprinkler Hanger" loading="lazy"></div>
+                    <h3>Sprinkler Hanger</h3>
+                    <p class="product-desc">مصمم لتعليق المواسير الثابتة غير المعزولة وتركيب أنظمة الرشاشات</p>
+                    <div class="card-links">
+                      <a class="learn-more specs-link" href="fire-fighting-sprinkler-hanger-ar.html">المواصفات &larr;</a>
+                    </div>
+                  </div>
+          '''
+          
+          def add_card(page, marker, card):
+              p = pathlib.Path(page)
+              t = p.read_text(encoding='utf-8')
+              if 'fire-fighting-sprinkler-hanger' in t:
+                  print('card already in', page)
+                  return
+              i = t.index(marker)
+              start = t.rfind('<div class="product-card">', 0, i)
+              if start < 0:
+                  raise SystemExit('card start not found in ' + page)
+              t = t[:start] + card + t[start:]
+              p.write_text(t, encoding='utf-8')
+              print('card added to', page, 'cards now:', t.count('<div class="product-card">'))
+          
+          add_card('fire-fighting.html', 'fire-fighting-swivl.html', CARD_EN)
+          add_card('fire-fighting-ar.html', 'fire-fighting-swivl-ar.html', CARD_AR)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "speed-fix-site"
+          git config user.email "speed-fix-site@users.noreply.github.com"
+          git rm -q .github/workflows/add-sprinkler.yml
+          git add -A
+          git commit -m "Add Sprinkler Hanger product page with its video [sprink1]"
+          git push
