@@ -1,0 +1,26 @@
+name: cleanup-preview
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-preview.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete preview files
+        run: |
+          git config user.name "cleanup"
+          git config user.email "cleanup@users.noreply.github.com"
+          shopt -s nullglob
+          files=(preview-*)
+          echo "found ${#files[@]} preview files"
+          if [ ${#files[@]} -gt 0 ]; then
+            git rm -q -- "${files[@]}"
+          fi
+          if [ -f "product (2).css" ]; then git rm -q -- "product (2).css"; fi
+          git rm -q -- .github/workflows/cleanup-preview.yml
+          git commit -m "Remove preview files"
+          git push
