@@ -1,4 +1,4 @@
-/* deployed 0145 *//* Batch 3 — full-width layout on large screens */
+/* Batch 3 — full-width layout on large screens */
 @media (min-width:1200px){
   .container{max-width:none;padding-left:clamp(20px,2.2vw,64px);padding-right:clamp(20px,2.2vw,64px)}
 }
@@ -23,4 +23,18 @@
  html[dir="rtl"] .b3-cat-list a::after{content:"\2190"}
  .b3-cat-list li:last-child a{border-bottom:0}
  .nav-list > li.dropdown.b3-open > a{color:#fff;font-weight:700}
+}
+
+/* Batch 4 — solution cards: light image panel, product image fully visible, navy text kept */
+.solutions-grid .solution-card .solution-photo{
+  background-color:#ffffff;
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-origin:content-box;
+  padding:14px;
+  box-sizing:border-box;
+}
+@media (max-width:1499px){
+ .solutions-grid .solution-card .solution-photo{height:172px}
 }
