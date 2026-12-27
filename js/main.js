@@ -392,14 +392,18 @@ toggle.addEventListener('click', () => {
 /* ===== Products panel: category photo tiles under the Products nav item ===== */
 (function () {
   var CATS = [
-    ['Fire Fighting Solution', 'fire-fighting.html', 'images/solutions/fire-fighting.jpg', 'حلول مكافحة الحريق'],
-    ['Plumbing Solution', 'plumbing.html', 'images/solutions/plumbing-c.jpg', 'حلول السباكة'],
-    ['HVAC Solution', 'hvac.html', 'images/solutions/hvac-2.jpg', 'حلول التكييف والتهوية'],
-    ['Anti Vibration / Seismic', 'anti-vibration.html', 'images/solutions/anti-vibration-3.jpg', 'حلول مقاومة الاهتزاز والزلازل'],
-    ['Oil & Gas Solution', 'oil-gas.html', 'images/solutions/oil-gas.jpg', 'حلول النفط والغاز'],
-    ['Solar Solution', 'solar.html', 'images/solutions/solar-2.jpg', 'حلول الطاقة الشمسية'],
-    ['Fixation System', 'fixation.html', 'images/solutions/fixation.jpg', 'أنظمة التثبيت'],
-    ['Accessories', 'accessories.html', 'images/solutions/accessories-3.jpg', 'ملحقات']
+    ['Pipe Hangers', 'section-pipe-hangers.html', 'images/sections-2027/pipe-hangers.jpg', 'علاقات المواسير'],
+    ['Pipe Clamps', 'section-pipe-clamps.html', 'images/sections-2027/pipe-clamps.jpg', 'كلامبات المواسير'],
+    ['U-Clamps', 'section-u-clamps.html', 'images/sections-2027/u-clamps.jpg', 'كلامبات U'],
+    ['Beam Clamps', 'section-beam-clamps.html', 'images/sections-2027/beam-clamps.jpg', 'كلامبات الكمرات'],
+    ['Rubber & Wood Supports', 'section-rubber-wood-supports.html', 'images/sections-2027/rubber-wood-supports.jpg', 'قواعد مطاطية وخشبية'],
+    ['Braces', 'section-braces.html', 'images/sections-2027/braces.jpg', 'تدعيمات'],
+    ['Pipe Rollers & Insulation', 'section-pipe-rollers.html', 'images/sections-2027/pipe-rollers.jpg', 'بكرات المواسير والعزل'],
+    ['Pipe Saddles', 'section-pipe-saddles.html', 'images/sections-2027/pipe-saddles.jpg', 'سروج المواسير'],
+    ['Channel Supports', 'section-channel-supports.html', 'images/sections-2027/channel-supports.jpg', 'دعامات القنوات'],
+    ['Brackets', 'section-brackets.html', 'images/sections-2027/brackets.jpg', 'الكوابيل'],
+    ['Anti-Vibration', 'section-anti-vibration.html', 'images/sections-2027/anti-vibration.jpg', 'مضادات الاهتزاز'],
+    ['Fasteners', 'section-fasteners.html', 'images/sections-2027/fasteners.jpg', 'أدوات التثبيت']
   ];
   function build() {
     var dropdowns = document.querySelectorAll('.nav-list > li.dropdown');
@@ -414,7 +418,7 @@ toggle.addEventListener('click', () => {
     panel.className = 'products-panel';
     panel.id = 'products-panel';
     panel.setAttribute('role', 'menu');
-    panel.setAttribute('aria-label', 'Product categories');
+    panel.setAttribute('aria-label', 'Product sections');
     var panelAR = document.documentElement.lang === 'ar';
     var tiles = CATS.map(function (c) {
       var label = (panelAR && c[3]) ? c[3] : c[0];
@@ -423,8 +427,18 @@ toggle.addEventListener('click', () => {
         '<span class="pp-photo" style="background-image:url(\'' + c[2] + '\')"></span>' +
         '<span class="pp-label"><span>' + label + '</span><i>&#8592;</i></span></a>';
     }).join('');
-    panel.innerHTML = '<div class="pp-inner"><p class="pp-kicker">' + (panelAR ? 'تصفّح حسب القسم' : 'Browse by category') + '</p><div class="pp-grid">' + tiles + '</div></div>';
+    panel.innerHTML = '<div class="pp-inner"><p class="pp-kicker">' + (panelAR ? 'تصفّح حسب القسم' : 'Browse by section') + '</p><div class="pp-grid">' + tiles + '</div></div>';
     document.body.appendChild(panel);
+
+    /* Phones: the Products menu becomes a plain text list of the same sections. */
+    var list = document.createElement('ul');
+    list.className = 'pp-list';
+    list.innerHTML = CATS.map(function (c) {
+      var label = (panelAR && c[3]) ? c[3] : c[0];
+      var href = panelAR ? c[1].replace('.html', '-ar.html') : c[1];
+      return '<li><a href="' + href + '">' + label + '</a></li>';
+    }).join('');
+    li.appendChild(list);
 
     var link = li.querySelector('a');
     link.setAttribute('aria-haspopup', 'true');
@@ -440,7 +454,16 @@ toggle.addEventListener('click', () => {
         '.pp-toggle:hover,.pp-toggle:focus-visible{background:rgba(255,255,255,.18);outline:none}' +
         '.pp-chevron{display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s ease}' +
         '.pp-toggle[aria-expanded="true"] .pp-chevron{transform:rotate(-135deg) translate(-1px,-1px)}' +
-        '.products-panel{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 80px)}';
+        '.products-panel{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 80px)}' +
+        '.pp-list{display:none;list-style:none;margin:0;padding:0}' +
+        '@media (max-width:1150px){' +
+          '.pp-list{display:block;padding:2px 0 10px 12px}' +
+          '[dir="rtl"] .pp-list{padding:2px 12px 10px 0}' +
+          '.pp-list a{display:block;padding:9px 0;color:#fff;font-size:15px;line-height:1.3;border-bottom:1px solid rgba(255,255,255,.1)}' +
+          '.pp-list li:last-child a{border-bottom:0}' +
+          '.products-panel{display:none !important}' +
+          '.pp-toggle{display:none !important}' +
+        '}';
       document.head.appendChild(st);
     }
     var isAR = document.documentElement.lang === 'ar';
@@ -832,7 +855,8 @@ toggle.addEventListener('click', () => {
   /* Products page plus the eight product category pages, English and Arabic.
      Nothing else on the site gets the button. */
   var CATALOGUE_PAGES = ['products', 'fixation', 'plumbing', 'hvac', 'fire-fighting',
-    'anti-vibration', 'oil-gas', 'solar', 'accessories'];
+    'anti-vibration', 'oil-gas', 'solar', 'accessories',
+    'section-pipe-hangers', 'section-pipe-clamps', 'section-u-clamps', 'section-beam-clamps', 'section-rubber-wood-supports', 'section-braces', 'section-pipe-rollers', 'section-pipe-saddles', 'section-channel-supports', 'section-brackets', 'section-anti-vibration', 'section-fasteners'];
 
   function isCataloguePage() {
     var slug = (location.pathname.split('/').pop() || '').replace(/\.html$/i, '').replace(/-ar$/i, '');
