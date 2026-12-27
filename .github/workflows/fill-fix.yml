@@ -1,0 +1,44 @@
+name: Solution card photo fill and css version
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  fix:
+    if: "!contains(github.event.head_commit.message, '[media4]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Edge to edge photos and cache bust
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+
+          for f in ('index.html', 'index-ar.html'):
+              p = pathlib.Path(f)
+              t = p.read_text(encoding='utf-8')
+              t2 = re.sub(r'css/cards\.css(\?v=\d+)?', 'css/cards.css?v=2', t)
+              p.write_text(t2, encoding='utf-8')
+              print(f, 'cards.css version ->', re.findall(r'css/cards\.css\?v=\d+', t2)[:1])
+
+          css = pathlib.Path('css/cards.css')
+          t = css.read_text(encoding='utf-8')
+          add = """
+          /* solution cards: photo fills the card edge to edge */
+          .solutions-grid .solution-card{border:0;padding:0}
+          .solutions-grid .solution-card .solution-photo{padding:0;border:0;margin:0;background-color:#e9edf2;background-size:cover;background-position:center;background-origin:border-box;background-clip:border-box;background-repeat:no-repeat;transition:transform .45s ease}
+          .solutions-grid .solution-card:hover .solution-photo{transform:scale(1.05)}
+          """
+          if 'photo fills the card edge to edge' not in t:
+              css.write_text(t.rstrip() + '\n' + add, encoding='utf-8')
+              print('css fill rules added')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "speed-fix-site"
+          git config user.email "speed-fix-site@users.noreply.github.com"
+          git rm -q .github/workflows/fill-fix.yml
+          git add -A
+          git commit -m "Solution card photos edge to edge, version the stylesheet [media4]"
+          git push
