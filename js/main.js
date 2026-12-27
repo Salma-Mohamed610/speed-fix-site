@@ -457,6 +457,7 @@ toggle.addEventListener('click', () => {
         '.products-panel{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 80px)}' +
         '.pp-list{display:none;list-style:none;margin:0;padding:0}' +
         '@media (max-width:1150px){' +
+          '.nav-list > li.dropdown{display:block}' +
           '.pp-list{display:block;padding:2px 0 10px 12px}' +
           '[dir="rtl"] .pp-list{padding:2px 12px 10px 0}' +
           '.pp-list a{display:block;padding:9px 0;color:#fff;font-size:15px;line-height:1.3;border-bottom:1px solid rgba(255,255,255,.1)}' +
