@@ -1,0 +1,24 @@
+name: fix-product-video
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-product-video.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix video sizing and remove duplicate files
+        run: |
+          git config user.name "cleanup"
+          git config user.email "cleanup@users.noreply.github.com"
+          grep -q "pdp-video-frame iframe" css/product.css || printf '\n.pdp-video-frame iframe{width:100%%;aspect-ratio:16/9;height:auto;border:0;border-radius:4px;display:block}\n' >> css/product.css
+          shopt -s nullglob
+          dups=(*" (2).html" *" (2).css")
+          echo "duplicates: ${#dups[@]}"
+          if [ ${#dups[@]} -gt 0 ]; then git rm -q -- "${dups[@]}"; fi
+          git rm -q -- .github/workflows/fix-product-video.yml
+          git commit -m "Fix product video sizing and remove duplicate uploads"
+          git push
