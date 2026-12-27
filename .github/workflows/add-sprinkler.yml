@@ -15,11 +15,24 @@ jobs:
           set -e
           curl -sL --retry 3 -o /tmp/sp.mp4 "https://drive.google.com/uc?export=download&id=1e_C_M-CMhcnKpUNEWHlt1d2Rr8gdIAlC"
           s=$(stat -c%s /tmp/sp.mp4); echo "video bytes $s"; [ "$s" -gt 100000 ]
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
           mkdir -p videos
           ffmpeg -y -v error -i /tmp/sp.mp4 -vf "scale=1280:-2:flags=bicubic,fps=30" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -movflags +faststart -an videos/sprinkler-hanger.mp4
           echo "encoded $(stat -c%s videos/sprinkler-hanger.mp4)"
-          curl -sL --retry 3 -o images/products/fire-fighting/sprinkler-hanger.png "https://www.speed-fix.com/wp-content/uploads/2023/05/sprinkler_Camera_SOLIDWORKS-Viewport-1024x819.png"
-          s2=$(stat -c%s images/products/fire-fighting/sprinkler-hanger.png); echo "image bytes $s2"; [ "$s2" -gt 20000 ]
+          curl -sL --retry 3 -o /tmp/sp.png "https://www.speed-fix.com/wp-content/uploads/2023/05/sprinkler_Camera_SOLIDWORKS-Viewport-1024x819.png" || true
+          s2=$(stat -c%s /tmp/sp.png 2>/dev/null || echo 0)
+          if [ "$s2" -lt 20000 ]; then
+            echo "retrying image without www ($s2 bytes)"
+            curl -sL --retry 3 -o /tmp/sp.png "https://speed-fix.com/wp-content/uploads/2023/05/sprinkler_Camera_SOLIDWORKS-Viewport-1024x819.png" || true
+            s2=$(stat -c%s /tmp/sp.png 2>/dev/null || echo 0)
+          fi
+          echo "image bytes $s2"
+          [ "$s2" -gt 20000 ]
+          cp /tmp/sp.png images/products/fire-fighting/sprinkler-hanger.png
       - name: Build pages and cards
         run: |
           python3 - <<'PY'
