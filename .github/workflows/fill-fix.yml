@@ -33,6 +33,11 @@ jobs:
           if 'photo fills the card edge to edge' not in t:
               css.write_text(t.rstrip() + '\n' + add, encoding='utf-8')
               print('css fill rules added')
+          for f in ('hvac-c', 'anti-vibration-c', 'accessories-c'):
+              q = pathlib.Path('images/solutions/%s.jpg' % f)
+              if q.exists():
+                  q.unlink()
+                  print('deleted unused image', f)
           PY
       - name: Commit
         run: |
