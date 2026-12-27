@@ -910,3 +910,19 @@ toggle.addEventListener('click', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Datasheet (PDF) links always open in their own tab, never inside the page */
+(function () {
+  function mark() {
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var h = a.getAttribute('href') || '';
+      if (!/\.pdf($|[?#])/i.test(h)) continue;
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark);
+  else mark();
+})();
