@@ -1,4 +1,4 @@
-name: Build media and solution previews
+name: Build solution previews and local video players
 on:
   push:
     branches: [main]
@@ -10,45 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch and compress product videos
-        run: |
-          set -e
-          mkdir -p src videos
-          fetch() { curl -sL --retry 3 -o "src/$1.mp4" "https://drive.google.com/uc?export=download&id=$2"; }
-          fetch clevis-hanger 12oAmAiul1LaULJIInZTJs5RfjgjTROwT
-          fetch pipe-clamp 1eZmlMk_7mW1geBCROHNsFV5Pl8mjnEvW
-          fetch riser 1duJfj7AIzH4qBQcdcaqJLKM49hCgx9Ja
-          fetch roller-chair 17BV_qtAw9Ksn4W1AxXQP9P7BCV6a8BZA
-          fetch rsi 19UMFWOrIGCaG_UfNSmgDOvv6VqknPMkj
-          fetch rubber-hanger 1w-AIVJhyXCyYwJmiiKoXAij1fSBdEcbX
-          fetch spring-hanger 1Wu2ZcbSqLqkaW96qUC3gg7tcVoYqDXnv
-          for f in src/*.mp4; do
-            n=$(basename "$f" .mp4)
-            size=$(stat -c%s "$f")
-            if [ "$size" -lt 100000 ]; then echo "download failed for $n"; exit 1; fi
-            ffmpeg -y -v error -i "$f" -vf "scale=1280:-2:flags=bicubic,fps=30" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -movflags +faststart -an "videos/$n.mp4"
-            echo "$n $(stat -c%s videos/$n.mp4)"
-          done
-          rm -rf src
-          du -ch videos/*.mp4 | tail -1
-      - name: Fetch solution category images
-        run: |
-          set -e
-          mkdir -p images/solutions tmpimg
-          get() {
-            curl -sL --retry 3 -o "tmpimg/$1.jpg" "https://images.pexels.com/photos/$2/pexels-photo-$2.jpeg?auto=compress&cs=tinysrgb&w=1600"
-            ffmpeg -y -v error -i "tmpimg/$1.jpg" -vf "scale=1200:675:force_original_aspect_ratio=increase,crop=1200:675" -q:v 3 "images/solutions/$1.jpg"
-            echo "$1 $(stat -c%s images/solutions/$1.jpg)"
-          }
-          get fire-fighting 37352142
-          get plumbing 5313208
-          get hvac 17469815
-          get anti-vibration 23286082
-          get oil-gas 15970032
-          get solar 11645008
-          get fixation 36871711
-          get accessories 5423283
-          rm -rf tmpimg
       - name: Rewrite product pages and build previews
         run: |
           python3 - <<'PY'
@@ -123,5 +84,5 @@ jobs:
           git config user.email "speed-fix-site@users.noreply.github.com"
           git rm -q .github/workflows/build-media.yml
           git add -A
-          git commit -m "Host product videos locally, add solution category imagery preview [media]"
+          git commit -m "Local video players on product pages, solution imagery preview [media]"
           git push
