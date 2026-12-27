@@ -1,0 +1,36 @@
+/* Solution cards — light image panel, product photo shown whole, tight navy name block */
+.solutions-grid{gap:22px}
+.solutions-grid .solution-card .solution-photo{
+  height:240px;
+  background-color:#ffffff;
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-origin:content-box;
+  padding:18px;
+  box-sizing:border-box;
+}
+.solutions-grid .solution-card .solution-body{
+  min-height:0;
+  justify-content:flex-start;
+  padding:11px 22px 12px;
+}
+.solutions-grid .solution-card .solution-body h3,
+.solutions-grid .solution-card .solution-body .learn-more{
+  font-size:18px;
+  line-height:1.35;
+  margin:0;
+}
+@media (max-width:1499px){
+  .solutions-grid .solution-card .solution-photo{height:212px;padding:16px}
+  .solutions-grid .solution-card .solution-body{padding:10px 20px 11px}
+}
+@media (max-width:1150px){
+  .solutions-grid .solution-card .solution-photo{height:200px}
+}
+@media (max-width:760px){
+  .solutions-grid .solution-card .solution-photo{height:232px;padding:16px}
+  .solutions-grid .solution-card .solution-body{padding:10px 20px 11px}
+  .solutions-grid .solution-card .solution-body h3,
+  .solutions-grid .solution-card .solution-body .learn-more{font-size:17px}
+}
