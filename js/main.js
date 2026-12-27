@@ -876,9 +876,36 @@ toggle.addEventListener('click', () => {
     hero.appendChild(hb);
   }
 
+  /* Product pages: the "Ask for Catalogue" button that sits under the product
+     video opens this form, not the quote page it used to link to. */
+  function productContext() {
+    var crumb = document.querySelector('.pdp-crumb a');
+    var h1 = document.querySelector('.page-hero h1, .hero h1, h1');
+    var source = crumb ? crumb.textContent.replace(/^\s*(Back to|رجوع إلى)\s*/i, '').trim() : pageCategory();
+    var product = h1 ? h1.textContent.trim() : '';
+    return { source: source || pageCategory(), product: product };
+  }
+
+  function bindProductCatalogue() {
+    var links = document.querySelectorAll('a.pdp-catalogue');
+    if (!links.length) return;
+    Array.prototype.forEach.call(links, function (a) {
+      a.setAttribute('href', '#');
+      a.setAttribute('role', 'button');
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a.pdp-catalogue') : null;
+      if (!a) return;
+      e.preventDefault();
+      var c = productContext();
+      openModal(c.source, c.product);
+    });
+  }
+
   function init() {
     addCss();
     buildButtons();
+    bindProductCatalogue();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
