@@ -316,3 +316,7 @@ a.solution-card p,.solution-body p{color:#dbe2e9}
 @media (max-width:480px){
   .brand-mark{height:19px}
 }
+
+/* products panel tiles: category photo fills the tile edge to edge */
+.pp-tile{border:0;border-radius:0;background-color:#e9edf2}
+.pp-photo{background-color:#e9edf2;background-size:cover;background-position:center;background-repeat:no-repeat}

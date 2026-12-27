@@ -392,14 +392,14 @@ toggle.addEventListener('click', () => {
 /* ===== Products panel: category photo tiles under the Products nav item ===== */
 (function () {
   var CATS = [
-    ['Fire Fighting Solution', 'fire-fighting.html', 'images/products/fire-fighting/clevis-hanger-ul-listed.jpg', 'حلول مكافحة الحريق'],
-    ['Plumbing Solution', 'plumbing.html', 'images/products/plumbing/pipe-clamp-with-epdm-lining.jpg', 'حلول السباكة'],
-    ['HVAC Solution', 'hvac.html', 'images/products/hvac/standard-base.svg', 'حلول التكييف والتهوية'],
-    ['Anti Vibration / Seismic', 'anti-vibration.html', 'images/products/anti-vibration/closed-spring-mount.jpg', 'حلول مقاومة الاهتزاز والزلازل'],
-    ['Oil & Gas Solution', 'oil-gas.html', 'images/products/oil-gas/beam-clamp.jpg', 'حلول النفط والغاز'],
-    ['Solar Solution', 'solar.html', 'images/products/solar/offset-clamp.jpg', 'حلول الطاقة الشمسية'],
-    ['Fixation System', 'fixation.html', 'images/products/fixation/shield-anchor.png', 'أنظمة التثبيت'],
-    ['Accessories', 'accessories.html', 'images/products/accessories/coupling-nut.jpg', 'ملحقات']
+    ['Fire Fighting Solution', 'fire-fighting.html', 'images/solutions/fire-fighting.jpg', 'حلول مكافحة الحريق'],
+    ['Plumbing Solution', 'plumbing.html', 'images/solutions/plumbing-c.jpg', 'حلول السباكة'],
+    ['HVAC Solution', 'hvac.html', 'images/solutions/hvac-2.jpg', 'حلول التكييف والتهوية'],
+    ['Anti Vibration / Seismic', 'anti-vibration.html', 'images/solutions/anti-vibration-3.jpg', 'حلول مقاومة الاهتزاز والزلازل'],
+    ['Oil & Gas Solution', 'oil-gas.html', 'images/solutions/oil-gas.jpg', 'حلول النفط والغاز'],
+    ['Solar Solution', 'solar.html', 'images/solutions/solar-2.jpg', 'حلول الطاقة الشمسية'],
+    ['Fixation System', 'fixation.html', 'images/solutions/fixation.jpg', 'أنظمة التثبيت'],
+    ['Accessories', 'accessories.html', 'images/solutions/accessories-3.jpg', 'ملحقات']
   ];
   function build() {
     var dropdowns = document.querySelectorAll('.nav-list > li.dropdown');
