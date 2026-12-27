@@ -39,3 +39,5 @@ html[dir="rtl"] .card-links{text-align:right}
   .pdp-figure{min-height:0;padding:18px}
   .pdp-figure img{max-height:280px}
 }
+
+.pdp-video-frame iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:4px;display:block}
