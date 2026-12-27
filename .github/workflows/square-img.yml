@@ -17,10 +17,11 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg
           fi
-          curl -sL --retry 3 -o /tmp/in.png "https://www.speed-fix.com/wp-content/uploads/2023/05/sprinkler_Camera_SOLIDWORKS-Viewport-1024x819.png"
-          s=$(stat -c%s /tmp/in.png); echo "source bytes $s"; [ "$s" -gt 20000 ]
-          ffmpeg -y -v error -i /tmp/in.png -vf "scale=700:-1:flags=lanczos,pad=700:700:(ow-iw)/2:(oh-ih)/2:color=white" images/products/fire-fighting/sprinkler-hanger.png
-          echo "squared $(stat -c%s images/products/fire-fighting/sprinkler-hanger.png) bytes"
+          src=images/products/fire-fighting/sprinkler-hanger.png
+          s=$(stat -c%s "$src"); echo "source bytes $s"; [ "$s" -gt 50000 ]
+          ffmpeg -y -v error -i "$src" -vf "scale=700:-1:flags=lanczos,pad=700:700:(ow-iw)/2:(oh-ih)/2:color=white" /tmp/sq.png
+          mv /tmp/sq.png "$src"
+          echo "squared $(stat -c%s "$src") bytes"
       - name: Point the pages at the new file
         run: |
           python3 - <<'PY'
