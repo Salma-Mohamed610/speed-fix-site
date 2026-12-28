@@ -325,4 +325,4 @@ a.solution-card p,.solution-body p{color:#dbe2e9}
 .pdp-crumb,.ds-top .back{display:none !important}
 /* UL / FM badges on a product page: right side, under the page title */
 .pdp-cert{display:flex;gap:6px;justify-content:flex-end;margin:10px 0 0}
-.pdp-cert span{font-size:9px;letter-spacing:.06em;font-weight:700;color:#fff;background:#0f1f33;border-radius:2px;padding:2px 5px;line-height:1.4}
+.pdp-cert span{font-size:9px;letter-spacing:.06em;font-weight:700;color:#0f1f33;background:#fff;border:1px solid rgba(255,255,255,.6);border-radius:2px;padding:2px 5px;line-height:1.4}
