@@ -42,3 +42,8 @@ html[dir="rtl"] .card-links{text-align:right}
 
 .pdp-video-frame iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:4px;display:block}
 .pdp-video-frame video{width:100%;height:100%;border-radius:4px;display:block;background:#0f1f33;object-fit:contain}
+
+/* UL / FM marks on a product page: boxed like the section header, at the right edge of the container */
+.page-hero .container{display:flex;align-items:center;gap:16px}
+.page-hero .pdp-cert{display:flex;gap:6px;margin:0;margin-inline-start:auto;flex:0 0 auto}
+.page-hero .pdp-cert span{font-size:11px;letter-spacing:.06em;font-weight:700;color:#fff;background:#0f1f33;border:1px solid rgba(255,255,255,.45);border-radius:2px;padding:3px 8px;line-height:1.4}
