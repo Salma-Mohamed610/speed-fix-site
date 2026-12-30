@@ -8,7 +8,7 @@ body{font-family:'Archivo',Arial,sans-serif;color:var(--navy);background:#fff;li
 img{max-width:100%;display:block}
 a{text-decoration:none;color:inherit}
 ul{list-style:none}
-.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.container{width:100%;max-width:none;margin:0 auto;padding:0 clamp(20px,2.4vw,56px)}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;font-weight:600;border:2px solid transparent;border-radius:4px;transition:.25s}
@@ -281,7 +281,7 @@ a.solution-card p,.solution-body p{color:#dbe2e9}
   transition:opacity .22s ease,transform .22s ease,visibility .22s;
 }
 .products-panel.is-open{opacity:1;visibility:visible;transform:translateY(0)}
-.products-panel .pp-inner{max-width:1200px;margin:0 auto;padding:26px 24px 30px}
+.products-panel .pp-inner{max-width:none;margin:0 auto;padding:26px clamp(16px,2.4vw,56px) 30px}
 .products-panel .pp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .pp-tile{display:block;border:1px solid #e2e7ee;border-radius:6px;overflow:hidden;background:#fff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
 .pp-tile:hover,.pp-tile:focus-visible{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,31,51,.16);border-color:#c9d1db;outline:none}
@@ -326,3 +326,25 @@ a.solution-card p,.solution-body p{color:#dbe2e9}
 /* UL / FM badges on a product page: right side, under the page title */
 .pdp-cert{display:flex;gap:6px;justify-content:flex-end;margin:10px 0 0}
 .pdp-cert span{font-size:9px;letter-spacing:.06em;font-weight:700;color:#0f1f33;background:#fff;border:1px solid rgba(255,255,255,.6);border-radius:2px;padding:2px 5px;line-height:1.4}
+
+/* ===== Full-width layout (Dec 30, 2026) =====
+   The page used to be capped at 1200px, which left large empty margins on
+   big screens (header, hero text, trust bar, every section). The container
+   now runs the full width of the window with a small responsive side padding,
+   and the grids gain a column on very wide screens so cards stay in proportion. */
+@media (min-width:1600px){
+  html .product-grid{grid-template-columns:repeat(5,1fr)}
+  html .p2027-grid{grid-template-columns:repeat(5,1fr)}
+  html .p2027-sec-grid{grid-template-columns:repeat(5,1fr)}
+  html .solutions-grid,html .why-grid{grid-template-columns:repeat(4,1fr)}
+  html .hero-content{max-width:620px}
+  html .hero-description{max-width:620px}
+}
+
+/* Datasheet pages (/datasheets/*.html, 28 pages) set .ds-wrap{max-width:960px}
+   in their own <style> block, which loads after this file. Out-specify it so the
+   sheets fill the screen as well; printing keeps the full-bleed paper layout. */
+html body .ds-wrap{max-width:none;padding:0 clamp(20px,2.4vw,56px)}
+@media (min-width:1200px){html body .ds-body{grid-template-columns:340px 1fr}}
+@media print{html body .ds-wrap{padding:0}}
+@media (min-width:1600px){html .products-panel .pp-grid{grid-template-columns:repeat(6,1fr)}}
