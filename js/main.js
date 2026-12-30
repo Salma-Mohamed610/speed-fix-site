@@ -926,3 +926,434 @@ toggle.addEventListener('click', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark);
   else mark();
 })();
+
+/* ===== Site search: the magnifier in the header opens a panel that searches
+   products, sections and pages. The list itself comes from js/search-index.js,
+   which is built from the site's own pages, so nothing is kept in two places. ===== */
+(function () {
+  var AR = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
+  var TXT = AR ? {
+    open: '\u0628\u062d\u062b',
+    placeholder: '\u0627\u0628\u062d\u062b \u0639\u0646 \u0645\u0646\u062a\u062c \u0623\u0648 \u0642\u0633\u0645 \u0623\u0648 \u0635\u0641\u062d\u0629\u2026',
+    close: '\u0625\u063a\u0644\u0627\u0642',
+    sections: '\u0627\u0644\u0623\u0642\u0633\u0627\u0645',
+    products: '\u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a',
+    pages: '\u0627\u0644\u0635\u0641\u062d\u0627\u062a',
+    noresults: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c \u0644\u0640',
+    nothing: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c',
+    unavailable: '\u0627\u0644\u0628\u062d\u062b \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u062d\u0627\u0644\u064a\u064b\u0627',
+    loading: '\u062c\u0627\u0631\u064d \u0627\u0644\u0628\u062d\u062b\u2026',
+    move: '\u0644\u0644\u062a\u0646\u0642\u0644',
+    openKey: '\u0644\u0644\u0641\u062a\u062d',
+    closeKey: '\u0644\u0644\u0625\u063a\u0644\u0627\u0642',
+    unit: '\u0645\u0646\u062a\u062c',
+    catalogue: '\u0643\u062a\u0627\u0644\u0648\u062c \u0635.',
+    page: '\u0635\u0641\u062d\u0629'
+  } : {
+    open: 'Search',
+    placeholder: 'Search products, sections, pages\u2026',
+    close: 'Close',
+    sections: 'Sections',
+    products: 'Products',
+    pages: 'Pages',
+    noresults: 'No results for',
+    nothing: 'No results',
+    unavailable: 'Search is unavailable right now',
+    loading: 'Searching\u2026',
+    move: 'to move',
+    openKey: 'to open',
+    closeKey: 'to close',
+    unit: 'products',
+    catalogue: 'Catalogue p.',
+    page: 'Page'
+  };
+
+  var HEADINGS = { section: TXT.sections, product: TXT.products, page: TXT.pages };
+  var KIND_ORDER = ['section', 'product', 'page'];
+  var INDEX_URL = 'js/search-index.js?v=1';
+
+  var entries = null, failed = false, loading = false, waiting = [];
+  var ui = null, hits = [], active = -1;
+
+  /* ---------- text ---------- */
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\u0624/g, '\u0648')
+      .replace(/\u0626/g, '\u064A')
+      .replace(/[^0-9a-z\u0600-\u06FF]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function tight(s) { return norm(s).replace(/ /g, ''); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ---------- index ---------- */
+  function prepare() {
+    entries = (window.SF_SEARCH_INDEX && window.SF_SEARCH_INDEX.entries) || [];
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      e._label = AR ? (e.a || e.n) : e.n;
+      e._name = norm(e._label);
+      e._code = tight(e.c);
+      e._hay = norm([e.n, e.a, e.s, e.sa, e.c, e.d, e.da].join(' '));
+      e._desc = norm(AR ? (e.da || e.d) : e.d);
+      e._descText = AR ? (e.da || e.d || '') : (e.d || '');
+      e._url = AR ? (e.v || e.u) : e.u;
+    }
+  }
+  function loadIndex(cb) {
+    if (entries) { cb(); return; }
+    if (failed) { cb(); return; }
+    waiting.push(cb);
+    if (loading) return;
+    loading = true;
+    var s = document.createElement('script');
+    s.src = INDEX_URL;
+    s.async = true;
+    s.onload = function () {
+      loading = false;
+      if (!window.SF_SEARCH_INDEX) { failed = true; }
+      else { prepare(); }
+      flush();
+    };
+    s.onerror = function () { loading = false; failed = true; flush(); };
+    document.head.appendChild(s);
+  }
+  function flush() {
+    var w = waiting; waiting = [];
+    for (var i = 0; i < w.length; i++) { w[i](); }
+  }
+
+  /* ---------- matching ---------- */
+  function score(e, toks, whole) {
+    var total = 0;
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i], best = 0;
+      if (e._code) {
+        if (e._code === t) best = 110;
+        else if (e._code.indexOf(t) === 0) best = 95;
+        else if (e._code.indexOf(t) > 0) best = 80;
+      }
+      if (e._name.indexOf(t) === 0) best = Math.max(best, 70);
+      else if ((' ' + e._name).indexOf(' ' + t) >= 0) best = Math.max(best, 62);
+      else if (e._name.indexOf(t) >= 0) best = Math.max(best, 52);
+      if (!best && e._hay.indexOf(t) >= 0) best = 30;
+      if (!best) return 0;
+      total += best;
+    }
+    if (whole && e._code && e._code === whole) total += 130;
+    if (norm(whole) === e._name) total += 70;
+    return total;
+  }
+  function search(q) {
+    var nq = norm(q);
+    if (!nq || !entries) return null;
+    var toks = nq.split(' '), whole = tight(q), out = [];
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i], s = score(e, toks, whole);
+      if (s) out.push({ e: e, s: s });
+    }
+    out.sort(function (a, b) { return b.s - a.s || a.e._name.length - b.e._name.length; });
+    return out;
+  }
+
+  /* ---------- rendering ---------- */
+  function highlight(text, q) {
+    var frag = document.createDocumentFragment();
+    var toks = norm(q).split(' ').filter(Boolean), low = text.toLowerCase(), marks = [];
+    for (var i = 0; i < toks.length; i++) {
+      var from = 0, at;
+      while ((at = low.indexOf(toks[i], from)) >= 0) {
+        marks.push([at, at + toks[i].length]);
+        from = at + toks[i].length;
+        if (marks.length > 30) break;
+      }
+    }
+    if (!marks.length) { frag.appendChild(document.createTextNode(text)); return frag; }
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var merged = [];
+    for (var j = 0; j < marks.length; j++) {
+      var last = merged[merged.length - 1];
+      if (last && marks[j][0] <= last[1]) last[1] = Math.max(last[1], marks[j][1]);
+      else merged.push([marks[j][0], marks[j][1]]);
+    }
+    var pos = 0;
+    for (var k = 0; k < merged.length; k++) {
+      if (merged[k][0] > pos) frag.appendChild(document.createTextNode(text.slice(pos, merged[k][0])));
+      var mk = document.createElement('mark');
+      mk.textContent = text.slice(merged[k][0], merged[k][1]);
+      frag.appendChild(mk);
+      pos = merged[k][1];
+    }
+    if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+    return frag;
+  }
+  function metaNode(e) {
+    var parts = [];
+    if (e.k === 'product') {
+      var sec = AR ? e.sa : e.s;
+      if (sec) parts.push({ t: sec });
+      if (e.c) parts.push({ t: e.c, ltr: true });
+    } else if (e.k === 'section') {
+      if (e.pc) parts.push({ t: e.pc + ' ' + TXT.unit });
+      if (e.pp) parts.push({ t: TXT.catalogue + ' ' + e.pp });
+    }
+    var wrap = el('span', 'sf-search-meta');
+    for (var i = 0; i < parts.length; i++) {
+      if (i) wrap.appendChild(document.createTextNode(' \u00b7 '));
+      var sp = el('span', null, parts[i].t);
+      if (parts[i].ltr) { sp.setAttribute('dir', 'ltr'); sp.style.unicodeBidi = 'isolate'; }
+      wrap.appendChild(sp);
+    }
+    return wrap;
+  }
+  function descNode(e, q) {
+    var txt = e._descText || '';
+    if (!txt) return null;
+    var low = txt.toLowerCase(), toks = norm(q).split(' '), at = -1;
+    for (var i = 0; i < toks.length; i++) {
+      var k = low.indexOf(toks[i]);
+      if (k >= 0 && (at < 0 || k < at)) at = k;
+    }
+    if (at > 40) {
+      var from = at - 36, gap = txt.lastIndexOf(' ', from);
+      if (gap > 0) from = gap + 1;
+      txt = '\u2026' + txt.slice(from);
+    }
+    var sp = el('span', 'sf-search-desc');
+    sp.appendChild(highlight(txt, q));
+    return sp;
+  }
+  function row(e, q) {
+    var a = el('a', 'sf-search-hit');
+    a.href = e._url;
+    var th = el('span', 'sf-search-thumb');
+    if (e.i) {
+      var img = document.createElement('img');
+      img.src = e.i; img.alt = ''; img.loading = 'lazy';
+      th.appendChild(img);
+    } else if (e.k === 'page') {
+      th.className += ' sf-search-thumb-page';
+      th.innerHTML = ICON_PAGE;
+    }
+    a.appendChild(th);
+    var tx = el('span', 'sf-search-txt');
+    var nm = el('span', 'sf-search-name');
+    nm.appendChild(highlight(e._label, q));
+    tx.appendChild(nm);
+    tx.appendChild(metaNode(e));
+    if (e.k !== 'section') {
+      var dn = descNode(e, q);
+      if (dn) tx.appendChild(dn);
+    }
+    a.appendChild(tx);
+    return a;
+  }
+  function message(html) {
+    var box = el('div', 'sf-search-empty');
+    box.innerHTML = html;
+    return box;
+  }
+  function render(q) {
+    var box = ui.results;
+    box.innerHTML = '';
+    hits = []; active = -1;
+    setCount(0);
+    if (failed) { box.appendChild(message(TXT.unavailable)); return; }
+    if (!entries) { box.appendChild(message(TXT.loading)); return; }
+
+    var list = search(q);
+    if (list === null) {
+      var browse = [];
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].k !== 'product') browse.push({ e: entries[i], s: 0 });
+      }
+      paint(browse, '', true);
+      return;
+    }
+    if (!list.length) {
+      var strong = document.createElement('strong');
+      strong.textContent = '\u201c' + q + '\u201d';
+      var wrap = el('div', 'sf-search-empty');
+      wrap.appendChild(document.createTextNode(TXT.noresults + ' '));
+      wrap.appendChild(strong);
+      box.appendChild(wrap);
+      return;
+    }
+    paint(list, q, false);
+  }
+  function paint(list, q, browse) {
+    var box = ui.results, shown = 0;
+    for (var g = 0; g < KIND_ORDER.length; g++) {
+      var kind = KIND_ORDER[g], group = [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].e.k === kind) group.push(list[i]);
+      }
+      if (!group.length) continue;
+      box.appendChild(el('div', 'sf-search-group', HEADINGS[kind]));
+      for (var j = 0; j < group.length; j++) {
+        var node = row(group[j].e, q);
+        box.appendChild(node);
+        hits.push(node);
+        shown++;
+      }
+    }
+    if (shown) setActive(0);
+    setCount(browse ? 0 : shown);
+  }
+  function setCount(n) {
+    if (!ui || !ui.count) return;
+    ui.count.textContent = n ? (n + ' ' + (AR ? '\u0646\u062a\u064a\u062c\u0629' : (n === 1 ? 'result' : 'results'))) : '';
+  }
+  function setActive(i) {
+    if (!hits.length) return;
+    if (active >= 0 && hits[active]) hits[active].classList.remove('is-active');
+    active = (i + hits.length) % hits.length;
+    hits[active].classList.add('is-active');
+    if (hits[active].scrollIntoView) hits[active].scrollIntoView({ block: 'nearest' });
+  }
+
+  /* ---------- panel ---------- */
+  var ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg>';
+  var ICON_PAGE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>';
+  var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+
+  function build() {
+    var header = document.querySelector('.header') || document.querySelector('header');
+    if (!header) return;
+    var actions = header.querySelector('.header-actions') || header.querySelector('.header-container') || header;
+
+    var btn = el('button', 'sf-search-btn');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', TXT.open);
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.title = TXT.open;
+    btn.innerHTML = ICON_SEARCH;
+    actions.insertBefore(btn, actions.firstChild);
+
+    var root = el('div', 'sf-search');
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', TXT.open);
+
+    var backdrop = el('div', 'sf-search-backdrop');
+    var panel = el('div', 'sf-search-panel');
+
+    var bar = el('div', 'sf-search-row');
+    var ico = el('span', 'sf-search-ico');
+    ico.innerHTML = ICON_SEARCH;
+    var input = document.createElement('input');
+    input.type = 'search';
+    input.className = 'sf-search-input';
+    input.placeholder = TXT.placeholder;
+    input.setAttribute('aria-label', TXT.placeholder);
+    input.setAttribute('autocomplete', 'off');
+    input.spellcheck = false;
+    var close = el('button', 'sf-search-close');
+    close.type = 'button';
+    close.setAttribute('aria-label', TXT.close);
+    close.innerHTML = ICON_CLOSE;
+    bar.appendChild(ico);
+    bar.appendChild(input);
+    bar.appendChild(close);
+
+    var results = el('div', 'sf-search-results');
+    results.setAttribute('aria-live', 'polite');
+
+    var foot = el('div', 'sf-search-foot');
+    var count = el('span', 'sf-search-count');
+    count.setAttribute('aria-live', 'polite');
+    function key(k) { var s = el('kbd', null, k); return s; }
+    var hint1 = el('span');
+    hint1.appendChild(key('\u2191')); hint1.appendChild(document.createTextNode(' '));
+    hint1.appendChild(key('\u2193')); hint1.appendChild(document.createTextNode(' ' + TXT.move));
+    var hint2 = el('span');
+    hint2.appendChild(key('Enter')); hint2.appendChild(document.createTextNode(' ' + TXT.openKey));
+    var hint3 = el('span');
+    hint3.appendChild(key('Esc')); hint3.appendChild(document.createTextNode(' ' + TXT.closeKey));
+    foot.appendChild(count);
+    foot.appendChild(hint1); foot.appendChild(hint2); foot.appendChild(hint3);
+
+    panel.appendChild(bar);
+    panel.appendChild(results);
+    panel.appendChild(foot);
+    root.appendChild(backdrop);
+    root.appendChild(panel);
+    document.body.appendChild(root);
+
+    ui = { btn: btn, root: root, input: input, results: results, count: count, lastFocus: null };
+
+    btn.addEventListener('click', function () { open(); });
+    backdrop.addEventListener('click', function () { close(); });
+    close.addEventListener('click', function () { close(); });
+    input.addEventListener('input', function () { render(input.value); });
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); setActive(active + 1); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); setActive(active - 1); }
+      else if (ev.key === 'Enter') {
+        var target = hits[active >= 0 ? active : 0];
+        if (target) { ev.preventDefault(); target.click(); }
+      }
+    });
+    root.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { ev.preventDefault(); close(); }
+    });
+    document.addEventListener('keydown', function (ev) {
+      var tag = (ev.target && ev.target.tagName || '').toLowerCase();
+      var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable);
+      if (!root.classList.contains('is-open')) {
+        if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'k' || ev.key === 'K')) { ev.preventDefault(); open(); }
+        else if (ev.key === '/' && !typing) { ev.preventDefault(); open(); }
+      }
+    });
+  }
+
+  function open() {
+    if (!ui) return;
+    ui.lastFocus = document.activeElement;
+    ui.root.classList.add('is-open');
+    ui.btn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('sf-search-open');
+    render(ui.input.value || '');
+    loadIndex(function () { if (ui.root.classList.contains('is-open')) render(ui.input.value || ''); });
+    ui.input.focus();
+    if (ui.input.value) ui.input.select();
+  }
+  function close() {
+    if (!ui) return;
+    ui.root.classList.remove('is-open');
+    ui.btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('sf-search-open');
+    if (ui.lastFocus && ui.lastFocus.focus) ui.lastFocus.focus();
+  }
+
+  /* ---------- start ---------- */
+  function idleLoad() {
+    loadIndex(function () { });
+  }
+  function init() {
+    if (!document.querySelector('.header') && !document.querySelector('header')) return;
+    build();
+    if (!ui) return;
+    if (document.readyState === 'complete') idleLoad();
+    else window.addEventListener('load', function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(idleLoad, { timeout: 2500 });
+      else setTimeout(idleLoad, 1200);
+    });
+  }
+  window.SFSearch = {
+    open: function (q) { open(); if (q != null) { ui.input.value = q; render(q); } },
+    close: close
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
