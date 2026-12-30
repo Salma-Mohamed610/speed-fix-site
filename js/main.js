@@ -1171,14 +1171,7 @@ toggle.addEventListener('click', () => {
     if (!entries) { box.appendChild(message(TXT.loading)); return; }
 
     var list = search(q);
-    if (list === null) {
-      var browse = [];
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].k !== 'product') browse.push({ e: entries[i], s: 0 });
-      }
-      paint(browse, '', true);
-      return;
-    }
+    if (list === null) return;   /* nothing listed until she types a query */
     if (!list.length) {
       var strong = document.createElement('strong');
       strong.textContent = '\u201c' + q + '\u201d';
@@ -1190,7 +1183,7 @@ toggle.addEventListener('click', () => {
     }
     paint(list, q, false);
   }
-  function paint(list, q, browse) {
+  function paint(list, q) {
     var box = ui.results, shown = 0;
     for (var g = 0; g < KIND_ORDER.length; g++) {
       var kind = KIND_ORDER[g], group = [];
@@ -1207,7 +1200,7 @@ toggle.addEventListener('click', () => {
       }
     }
     if (shown) setActive(0);
-    setCount(browse ? 0 : shown);
+    setCount(shown);
   }
   function setCount(n) {
     if (!ui || !ui.count) return;
@@ -1258,13 +1251,13 @@ toggle.addEventListener('click', () => {
     input.setAttribute('aria-label', TXT.placeholder);
     input.setAttribute('autocomplete', 'off');
     input.spellcheck = false;
-    var close = el('button', 'sf-search-close');
-    close.type = 'button';
-    close.setAttribute('aria-label', TXT.close);
-    close.innerHTML = ICON_CLOSE;
+    var closeBtn = el('button', 'sf-search-close');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', TXT.close);
+    closeBtn.innerHTML = ICON_CLOSE;
     bar.appendChild(ico);
     bar.appendChild(input);
-    bar.appendChild(close);
+    bar.appendChild(closeBtn);
 
     var results = el('div', 'sf-search-results');
     results.setAttribute('aria-live', 'polite');
@@ -1294,7 +1287,7 @@ toggle.addEventListener('click', () => {
 
     btn.addEventListener('click', function () { open(); });
     backdrop.addEventListener('click', function () { close(); });
-    close.addEventListener('click', function () { close(); });
+    closeBtn.addEventListener('click', function () { close(); });
     input.addEventListener('input', function () { render(input.value); });
     input.addEventListener('keydown', function (ev) {
       if (ev.key === 'ArrowDown') { ev.preventDefault(); setActive(active + 1); }
