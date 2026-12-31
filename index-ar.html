@@ -14,22 +14,20 @@
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+
+
 <style>
-/* variant: brand lockup fills the headline's own slot, everything else untouched */
-.hero-logo .brand-lockup{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);direction:ltr;min-height:clamp(92px,10.4vw,152px);margin:0 0 20px}
-.hero-logo .brand-lockup .sf{height:clamp(72px,8.4vw,124px);width:auto;display:block}
-.hero-logo .brand-lockup .wm{position:relative;display:block;height:clamp(42px,4.85vw,72px);aspect-ratio:968/186}
-.hero-logo .brand-lockup .wm img{position:absolute;inset:0;width:100%;height:100%;display:block}
-html[dir="rtl"] .hero-logo .brand-lockup{justify-content:flex-end}
-</style>
-<style>
-/* hero carousel now uses the same photographs as the solution cards */
-.hero-logo .hero-frame{display:block;padding:0;position:relative}
-.hero-logo .hero-photo{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
-</style>
-<style>
-/* legibility scrim under the hero arrows/dots over photographs */
-.hero-logo .hero-media::after{content:'';position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(0deg,rgba(6,14,23,.62),rgba(6,14,23,0));pointer-events:none;z-index:3}
+
+/* variant: full-bleed hero band - one photo across the whole width, copy over a navy gradient */
+@media (min-width:1001px){
+  .hero-band .hero-media{inset-inline-start:0;inset-inline-end:0}
+  .hero-band .hero-fade{background:linear-gradient(90deg,rgba(15,31,51,.97) 0%,rgba(15,31,51,.95) 30%,rgba(15,31,51,.86) 44%,rgba(15,31,51,.58) 58%,rgba(15,31,51,.24) 72%,rgba(15,31,51,.06) 84%,rgba(15,31,51,0) 94%)}
+  html[dir="rtl"] .hero-band .hero-fade{background:linear-gradient(270deg,rgba(15,31,51,.97) 0%,rgba(15,31,51,.95) 30%,rgba(15,31,51,.86) 44%,rgba(15,31,51,.58) 58%,rgba(15,31,51,.24) 72%,rgba(15,31,51,.06) 84%,rgba(15,31,51,0) 94%)}
+}
+.hero-band .hero-frame{display:block;padding:0;position:relative}
+.hero-band .hero-photo{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+.hero-band .hero-media::after{content:'';position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(0deg,rgba(6,14,23,.55),rgba(6,14,23,0));pointer-events:none;z-index:3}
 </style>
 </head>
 <body>
@@ -71,16 +69,10 @@ html[dir="rtl"] .hero-logo .brand-lockup{justify-content:flex-end}
     </div>
   </header>
 
-  <section class="hero hero-logo">
+  <section class="hero hero-band">
     <div class="container hero-inner">
       <div class="hero-content">
-      <div class="brand-lockup">
-        <img class="sf" src="images/logo.png" alt="Speed-Fix">
-        <span class="wm" role="img" aria-label="SpeedFix">
-          <img src="images/brand/wordmark-speed.png" alt="">
-          <img src="images/brand/wordmark-fix.png" alt="">
-        </span>
-      </div>
+      <h1>مصنّع كلامبات المواسير وأنظمة التثبيت لأنظمة MEP</h1>
       <p class="hero-subtitle"><span class="ar-tag">التحكم في الاهتزازات</span> <span class="ar-sep">•</span> <span class="ar-tag">مقاومة الزلازل</span> <span class="ar-sep">•</span> <span class="ar-tag">أنظمة التعليق والتثبيت</span></p>
       <p class="hero-description">
         حلول التحكم في الاهتزازات ومقاومة الزلازل لأنظمة MEP، وتحليل إجهاد المواسير، والتمدد والانكماش الحراري، وأنظمة التعليق والتثبيت
